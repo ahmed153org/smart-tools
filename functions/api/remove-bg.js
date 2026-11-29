@@ -4,7 +4,7 @@ export async function onRequestPost(context) {
   try {
     const hfToken = env.HF_API_TOKEN;
     if (!hfToken) {
-      return new Response(JSON.stringify({ error: "API token missing" }), {
+      return new Response(JSON.stringify({ error: "HF_API_TOKEN missing in Cloudflare" }), {
         status: 500,
         headers: { "Content-Type": "application/json" }
       });
@@ -18,34 +18,45 @@ export async function onRequestPost(context) {
       });
     }
 
-    // Call BRIA RMBG-2.0 via Hugging Face Router (Universal: People, Products, Jewelry & Logos)
-    const hfResponse = await fetch(
-      "https://router.huggingface.co/hf-inference/models/briaai/RMBG-2.0",
-      {
+    const contentType = request.headers.get("Content-Type") || "image/png";
+    const models = [
+      "https://router.huggingface.co/hf-inference/models/briaai/RMBG-1.4",
+      "https://router.huggingface.co/hf-inference/models/ZhengPeng7/BiRefNet",
+      "https://router.huggingface.co/hf-inference/models/briaai/RMBG-2.0"
+    ];
+
+    let lastStatus = 500;
+    let lastError = "";
+
+    for (const modelUrl of models) {
+      const hfResponse = await fetch(modelUrl, {
         method: "POST",
         headers: {
           "Authorization": `Bearer ${hfToken}`,
-          "Content-Type": request.headers.get("Content-Type") || "image/png"
+          "Content-Type": contentType
         },
         body: imageBuffer
-      }
-    );
-
-    if (!hfResponse.ok) {
-      const errText = await hfResponse.text();
-      return new Response(JSON.stringify({ error: "Model busy", details: errText }), {
-        status: hfResponse.status,
-        headers: { "Content-Type": "application/json" }
       });
+
+      if (hfResponse.ok) {
+        const resultBlob = await hfResponse.blob();
+        return new Response(resultBlob, {
+          status: 200,
+          headers: {
+            "Content-Type": "image/png",
+            "X-AI-Engine": "Cloud-Studio-AI",
+            "Cache-Control": "no-store"
+          }
+        });
+      }
+
+      lastStatus = hfResponse.status;
+      lastError = await hfResponse.text();
     }
 
-    const resultBlob = await hfResponse.blob();
-    return new Response(resultBlob, {
-      status: 200,
-      headers: {
-        "Content-Type": "image/png",
-        "Cache-Control": "no-store"
-      }
+    return new Response(JSON.stringify({ error: "All cloud models busy", details: lastError }), {
+      status: lastStatus,
+      headers: { "Content-Type": "application/json" }
     });
   } catch (err) {
     return new Response(JSON.stringify({ error: err.message }), {

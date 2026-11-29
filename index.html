@@ -6,9 +6,9 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
   <!-- Master-Level Primary SEO Meta Tags -->
-  <title>Smart Tools // Free Online Image, PDF, P2P File Share &amp; Daily Utility Studio</title>
-  <meta name="description" content="Fast, private, and free browser-based utility tools. Transfer files PC to mobile, Android to iPhone, convert JPG/PNG/WebP/PDF to exact KB sizes, crop photos, and remove backgrounds." />
-  <meta name="keywords" content="Smart Tools, free online tools, p2p file share, pc to mobile file transfer, android to iphone share, image converter, pdf converter, background remover, photo cropper" />
+  <title>Smart Tools // Free Online Image, PDF, Video to Audio, P2P Share &amp; Utility Studio</title>
+  <meta name="description" content="Fast, private, and free browser-based utility tools. Transfer files PC to mobile, Android to iPhone, convert JPG/PNG/WebP/PDF to exact KB sizes, extract MP3/WAV audio from video, crop photos, and remove backgrounds." />
+  <meta name="keywords" content="Smart Tools, free online tools, video to audio converter, mp4 to mp3, p2p file share, pc to mobile file transfer, image converter, pdf converter, background remover, photo cropper" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Smart Tools" />
   <meta name="theme-color" content="#dff1ff" />
@@ -17,13 +17,13 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='50%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='14' y='14' width='15' height='15' rx='4' fill='%23ffffff'/%3E%3Crect x='35' y='14' width='15' height='15' rx='4' fill='%23ffffff' fill-opacity='0.85'/%3E%3Crect x='14' y='35' width='15' height='15' rx='4' fill='%23ffffff' fill-opacity='0.85'/%3E%3Cpath d='M42.5 33L44.8 40.2L52 42.5L44.8 44.8L42.5 52L40.2 44.8L33 42.5L40.2 40.2L42.5 33Z' fill='%23ffffff'/%3E%3C/svg%3E" />
 
   <!-- Dynamic Canonical URL -->
-  <link rel="canonical" id="canonicalLink" href="https://example.com/" />
+  <link rel="canonical" id="canonicalLink" href="https://smarttools-bd.pages.dev/" />
 
   <!-- Open Graph / Social Meta -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Smart Tools" />
   <meta property="og:title" content="Smart Tools // Fast &amp; Private Browser Utility Tools" />
-  <meta property="og:description" content="Handy everyday tools for your daily tasks. Share files PC to mobile, Android to iPhone, convert images, compress files to exact KB/MB sizes, and more." />
+  <meta property="og:description" content="Handy everyday tools for your daily tasks. Share files PC to mobile, extract MP3/WAV audio from video, convert images, compress files to exact KB/MB sizes, and more." />
   <meta property="og:locale" content="en_US" />
 
   <!-- Twitter Card Meta -->
@@ -44,7 +44,7 @@
       {
         "@type": "WebSite",
         "name": "Smart Tools",
-        "description": "Free client-side multi-tool web studio for image conversion, P2P file sharing, and daily utilities."
+        "description": "Free client-side multi-tool web studio for image conversion, video to audio extraction, P2P file sharing, and daily utilities."
       },
       {
         "@type": "ItemList",
@@ -54,7 +54,8 @@
           { "@type": "ListItem", "position": 2, "name": "Preset Image Cropper", "url": "/preset-cropper/" },
           { "@type": "ListItem", "position": 3, "name": "AI Background Remover", "url": "/background-remover/" },
           { "@type": "ListItem", "position": 4, "name": "Ramadan & Prayer Timetable", "url": "/ramadan-prayer/" },
-          { "@type": "ListItem", "position": 5, "name": "Direct P2P File Share (PC, Android & iPhone)", "url": "/p2p-share/" }
+          { "@type": "ListItem", "position": 5, "name": "Direct P2P File Share (PC, Android & iPhone)", "url": "/p2p-share/" },
+          { "@type": "ListItem", "position": 6, "name": "Video to Audio Converter (MP3, WAV, OGG & M4A)", "url": "/video-to-audio/" }
         ]
       }
     ]
@@ -237,7 +238,7 @@
       color: var(--text-muted);
     }
 
-    /* Responsive Tools Grid: Compact cards with airy spacing */
+    /* Responsive Tools Grid */
     .tools-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -326,6 +327,8 @@
     .tool-card:nth-child(4)::after { animation-delay: -2.28s; }
     .tool-card:nth-child(5)::before,
     .tool-card:nth-child(5)::after { animation-delay: -3.04s; }
+    .tool-card:nth-child(6)::before,
+    .tool-card:nth-child(6)::after { animation-delay: -3.80s; }
 
     @keyframes orbitNeonBorder {
       to { --neon-angle: 360deg; }
@@ -388,6 +391,11 @@
     .icon-cyan {
       background: linear-gradient(135deg, rgba(6, 182, 212, 0.26), rgba(16, 185, 129, 0.22));
       color: #0891b2;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+    .icon-pink {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.22), rgba(124, 58, 237, 0.22));
+      color: #db2777;
       border: 1px solid rgba(255, 255, 255, 0.75);
     }
 
@@ -455,7 +463,6 @@
       color: var(--text-muted);
     }
 
-    /* Tablet & Mobile: 2 Compact Cards Side-by-Side with Airy Spacing */
     @media (max-width: 860px) {
       .tools-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -527,9 +534,7 @@
       }
     }
 
-    /* ============================================================
-       SMART THRESHOLD SKELETON SHIMMER (Left-to-Right Light Sweep)
-       ============================================================ */
+    /* Smart Threshold Skeleton Shimmer */
     .skeleton-overlay {
       position: fixed;
       inset: 0;
@@ -594,7 +599,7 @@
       .skel-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
     }
 
-    /* Sleek Glass Notice Modal for Upcoming Tools */
+    /* Sleek Glass Notice Modal */
     .glass-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -660,7 +665,7 @@
     <div class="orb orb-3"></div>
   </div>
 
-  <!-- Smart Skeleton Shimmer Loader (Triggers automatically if load > 120ms) -->
+  <!-- Smart Skeleton Shimmer Loader -->
   <div class="skeleton-overlay" id="skeletonOverlay" aria-hidden="true">
     <div class="skel-inner">
       <div class="skel-box skel-header"></div>
@@ -775,6 +780,21 @@
           </div>
           <span class="card-cta">Open Tool &rarr;</span>
         </a>
+
+        <!-- LIVE TOOL 6: Video to Audio Converter -->
+        <a href="./video-to-audio/index.html" class="tool-card" data-ready="true">
+          <div class="card-body">
+            <div class="tool-icon icon-pink">
+              <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+              </svg>
+            </div>
+            <span class="status-badge badge-live">Live Now</span>
+            <h2>Video to Audio</h2>
+            <p>Extract MP3, WAV, OGG &amp; M4A audio from videos.</p>
+          </div>
+          <span class="card-cta">Open Tool &rarr;</span>
+        </a>
       </main>
 
       <footer>
@@ -798,7 +818,6 @@
       canonicalEl.href = window.location.origin + window.location.pathname;
     }
 
-    /* 1. Smart Threshold Skeleton Shimmer & Back-Button (bfcache) Fix */
     const skeletonOverlay = document.getElementById('skeletonOverlay');
     let skeletonShown = false;
     let navTimer = null;
@@ -824,7 +843,6 @@
       }
     });
 
-    /* Immediately dismiss skeleton when returning via mobile Back button (bfcache) */
     window.addEventListener('pageshow', resetSkeletonLoader);
     window.addEventListener('pagehide', resetSkeletonLoader);
     document.addEventListener('visibilitychange', () => {
@@ -833,7 +851,6 @@
       }
     });
 
-    /* 2. Full-Card Click Handler + Navigation Shimmer */
     const cards = Array.from(document.querySelectorAll('.tool-card'));
     const comingSoonModal = document.getElementById('comingSoonModal');
     const modalTitle = document.getElementById('modalTitle');

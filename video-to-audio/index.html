@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Master-Level Primary SEO Meta Tags -->
+  <title>Video to Audio // Extract MP3, WAV, OGG & M4A Free — Smart Tools</title>
+  <meta name="description" content="Convert MP4, MKV, MOV, WebM & AVI videos to crystal-clear MP3, lossless WAV, OGG, or M4A audio instantly in your browser. 100% free, zero server uploads, studio bitrate control." />
+  <meta name="keywords" content="smart tools, video to audio converter, mp4 to mp3, video to wav, extract audio from video online, free audio extractor, m4a converter" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Smart Tools" />
+  <meta name="theme-color" content="#dff1ff" />
+
+  <!-- Site Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='50%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='14' y='14' width='15' height='15' rx='4' fill='%23ffffff'/%3E%3Crect x='35' y='14' width='15' height='15' rx='4' fill='%23ffffff' fill-opacity='0.85'/%3E%3Crect x='14' y='35' width='15' height='15' rx='4' fill='%23ffffff' fill-opacity='0.85'/%3E%3Cpath d='M42.5 33L44.8 40.2L52 42.5L44.8 44.8L42.5 52L40.2 44.8L33 42.5L40.2 40.2L42.5 33Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <link rel="canonical" id="canonicalLink" href="https://smarttools-bd.pages.dev/video-to-audio/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Smart Tools" />
+  <meta property="og:title" content="Video to Audio // Extract MP3, WAV, OGG & M4A Free" />
+  <meta property="og:description" content="Extract studio-quality audio from any video file directly in your browser with zero uploads and instant MP3, WAV, OGG & M4A download." />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Video to Audio // MP3, WAV, OGG & M4A Extractor" />
+  <meta name="twitter:description" content="Extract crystal-clear audio from MP4, MKV, MOV & WebM videos locally in your browser." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Video to Audio Converter — Smart Tools",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and Web Audio API support",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Extract genuine MP3 audio up to 320 kbps",
+          "Lossless 16-bit PCM WAV binary export",
+          "OGG Opus and Apple-compatible M4A audio conversion",
+          "100% client-side browser processing with zero server uploads"
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js" defer></script>
+
+  <style>
+    :root {
+      --glass-surface-strong: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.96);
+      --glass-shadow: 0 16px 40px rgba(30, 58, 138, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --primary-blue: #2563eb;
+      --electric-cyan: #06b6d4;
+      --vivid-violet: #7c3aed;
+      --emerald: #059669;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #dff1ff 0%, #ede7ff 48%, #fff1e6 100%);
+      color: var(--text-dark);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 16px 56px;
+    }
+
+    /* GPU-Optimized Lush Blurred 3D Spheres */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transform: translateZ(0);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+    }
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle at 38% 38%, rgba(253, 224, 71, 0.85) 0%, rgba(249, 115, 22, 0.65) 48%, rgba(249, 115, 22, 0) 72%);
+      top: 2%;
+      left: 3%;
+    }
+    .orb-2 {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle at 40% 40%, rgba(56, 189, 248, 0.82) 0%, rgba(99, 102, 241, 0.62) 50%, rgba(99, 102, 241, 0) 73%);
+      bottom: 1%;
+      right: 2%;
+    }
+    .orb-3 {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(192, 132, 252, 0.42) 0%, rgba(56, 189, 248, 0.22) 45%, transparent 72%);
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Main Luminous Frosted Glass Shell */
+    .studio-shell {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 860px;
+      background: rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 18px 24px 30px;
+      box-shadow: 0 24px 60px rgba(30, 41, 59, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transform: translateZ(0);
+    }
+
+    header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--electric-cyan), var(--primary-blue), var(--vivid-violet));
+      display: inline-grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+    .brand-slash {
+      background: linear-gradient(135deg, var(--electric-cyan), var(--primary-blue), var(--vivid-violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+    .header-tagline {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
+
+    /* ============================================================
+       INTERACTIVE PIPELINE STAGE (8-PIPE 3D CONDUIT SYSTEM)
+       ============================================================ */
+    .pipeline-stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #pipeSvg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+    }
+
+    /* 3D Translucent Glass Tube Styling */
+    .pipe-tube-shadow {
+      fill: none;
+      stroke: rgba(37, 99, 235, 0.14);
+      stroke-width: 13;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pipe-tube-glass {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.94);
+      stroke-width: 9.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pipe-tube-core {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.30);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 0.25s ease;
+    }
+    .pipe-tube-core.is-armed {
+      stroke: rgba(37, 99, 235, 0.36);
+    }
+
+    /* Visible Liquid Wave & Energy Pulses inside the 3D Glass Pipe */
+    .pipe-wave-primary {
+      fill: none;
+      stroke: url(#luminousWaveGrad);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 18 28;
+      stroke-dashoffset: 0;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .pipe-wave-secondary {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 10 36;
+      stroke-dashoffset: 0;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    /* Gentle Idle Pulse when a Format Pipe is Selected */
+    .pipe-wave-primary.is-armed {
+      opacity: 0.72;
+      animation: waveIdleFlow 1.6s linear infinite;
+    }
+    .pipe-wave-secondary.is-armed {
+      opacity: 0.78;
+      animation: waveIdleFlow 1.6s linear infinite;
+    }
+
+    /* High-Speed Glowing Wave Surge while Extracting */
+    .pipe-wave-primary.is-flowing {
+      opacity: 1 !important;
+      stroke-width: 6.8;
+      filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.85));
+      animation: waveSurgeFlow 0.42s linear infinite !important;
+    }
+    .pipe-wave-secondary.is-flowing {
+      opacity: 1 !important;
+      animation: waveSurgeFlow 0.42s linear infinite !important;
+    }
+
+    @keyframes waveIdleFlow {
+      from { stroke-dashoffset: 46; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes waveSurgeFlow {
+      from { stroke-dashoffset: 46; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Luminous Frosted Glass Cards */
+    .glass-card {
+      position: relative;
+      z-index: 3;
+      width: calc(100% - 140px);
+      max-width: 520px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.76));
+      border: 1.5px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: var(--glass-shadow), inset 0 1px 0 #ffffff;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .upload-box {
+      text-align: center;
+      cursor: pointer;
+      border: 2px dashed rgba(37, 99, 235, 0.28);
+    }
+    .upload-box.has-files {
+      cursor: default;
+      border-style: solid;
+      border-color: rgba(255, 255, 255, 0.96);
+      text-align: left;
+    }
+    .upload-box:not(.has-files):hover,
+    .upload-box.drag-over {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: var(--primary-blue);
+      box-shadow: 0 20px 45px rgba(37, 99, 235, 0.14);
+    }
+
+    .upload-icon-wrap {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.14), rgba(37, 99, 235, 0.14));
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      display: grid;
+      place-items: center;
+      color: var(--primary-blue);
+    }
+    .upload-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+    }
+    .upload-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .file-item-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #ffffff;
+      padding: 8px 11px;
+      border-radius: 14px;
+    }
+    .thumb-frame {
+      width: 56px;
+      height: 44px;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1.5px solid #ffffff;
+      background: #0f172a;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .thumb-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .file-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .file-name {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+    .file-stats {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary-blue);
+    }
+    .mini-btn {
+      background: rgba(37, 99, 235, 0.09);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      color: var(--primary-blue);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      flex-shrink: 0;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .mini-btn:hover {
+      background: var(--primary-blue);
+      color: #ffffff;
+    }
+
+    /* Middle 4 Format Nodes Row */
+    .format-hub {
+      position: relative;
+      z-index: 3;
+      margin-top: 52px;
+      width: calc(100% - 150px);
+      max-width: 470px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .format-node {
+      position: relative;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid #ffffff;
+      border-radius: 15px;
+      padding: 11px 8px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .format-node::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      border: 2px solid #ffffff;
+      transition: background 0.2s ease;
+    }
+
+    .format-node::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      border: 2px solid #ffffff;
+      transition: background 0.2s ease;
+    }
+    #node-0::after { left: -6px; top: 50%; transform: translateY(-50%); }
+    #node-1::after, #node-2::after { bottom: -5px; left: 50%; transform: translateX(-50%); }
+    #node-3::after { right: -6px; top: 50%; transform: translateY(-50%); }
+
+    .format-node:hover {
+      transform: translateY(-2px);
+      color: var(--primary-blue);
+      background: #ffffff;
+    }
+    .format-node.selected {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--electric-cyan), var(--primary-blue), var(--vivid-violet));
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.30), 0 0 0 3px rgba(6, 182, 212, 0.16);
+    }
+    .format-node.selected::before,
+    .format-node.selected::after {
+      background: var(--electric-cyan);
+    }
+    .format-node.pulse-hit {
+      transform: scale(1.06);
+      box-shadow: 0 12px 28px rgba(6, 182, 212, 0.50);
+    }
+
+    /* Action Bar */
+    .action-bar {
+      position: relative;
+      z-index: 3;
+      margin-top: 38px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: calc(100% - 176px);
+      max-width: 470px;
+    }
+
+    .quality-control-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.90);
+      border: 1.5px solid #ffffff;
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+    .quality-select {
+      border: none;
+      background: rgba(241, 245, 249, 0.95);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: var(--primary-blue);
+      cursor: pointer;
+      outline: none;
+    }
+    .quality-select:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .convert-btn {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.30);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      flex-shrink: 0;
+    }
+    .convert-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.42);
+    }
+    .convert-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+    /* Bottom Output Box */
+    .output-box {
+      margin-top: 38px;
+      min-height: 124px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: visible;
+    }
+    .output-box.has-results { align-items: stretch; text-align: left; }
+    .output-box.energy-received {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: var(--electric-cyan);
+      box-shadow: 0 20px 45px rgba(37, 99, 235, 0.14), inset 0 0 18px rgba(6, 182, 212, 0.08);
+    }
+
+    .side-port {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+      z-index: 4;
+      transition: background 0.2s ease;
+    }
+    .side-port.left { left: -6px; }
+    .side-port.right { right: -6px; }
+    .side-port.is-armed { background: var(--electric-cyan); }
+
+    .output-placeholder {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .port-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .dot-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--electric-cyan);
+      animation: pulseDot 1.4s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* Processing Shimmer State */
+    .proc-shimmer-box {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+    .proc-shimmer-box.active { display: flex; }
+    .shimmer-bar {
+      position: relative;
+      overflow: hidden;
+      background: rgba(226, 232, 240, 0.78);
+      border-radius: 12px;
+    }
+    .shimmer-bar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.28), transparent);
+      animation: shimmerSweep 1.1s infinite ease-in-out;
+    }
+    .shimmer-bar.lg { height: 42px; width: 100%; }
+    .shimmer-bar.sm { height: 22px; width: 62%; margin: 0 auto; }
+
+    /* Audio Result Player & Download */
+    .audio-result-wrapper {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .audio-result-wrapper.active { display: flex; }
+    .player-shell {
+      background: rgba(248, 250, 252, 0.92);
+      border: 1px solid #ffffff;
+      border-radius: 14px;
+      padding: 8px 10px;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    audio { width: 100%; height: 36px; outline: none; }
+    .output-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid #ffffff;
+      padding: 9px 11px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .result-info { min-width: 0; flex: 1; }
+    .size-pill {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+    }
+    .download-btn {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+    }
+    .download-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.38);
+    }
+
+    /* SEO & FAQ Cards */
+    .seo-content-wrapper {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 860px;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .seo-card {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 14px 36px rgba(30, 41, 59, 0.05);
+    }
+    .seo-card h1, .seo-card h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 9px;
+    }
+    .seo-card p { font-size: 0.88rem; line-height: 1.65; color: var(--text-muted); }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .feature-item {
+      background: rgba(255, 255, 255, 0.80);
+      border: 1px solid #ffffff;
+      border-radius: 15px;
+      padding: 14px;
+    }
+    .feature-item h3 { font-size: 0.92rem; font-weight: 700; color: var(--primary-blue); margin-bottom: 4px; }
+    .feature-item p { font-size: 0.82rem; line-height: 1.5; }
+
+    details.faq-item { border-bottom: 1px solid rgba(15, 23, 42, 0.08); padding: 12px 0; }
+    details.faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.faq-item summary::after { content: '+'; color: var(--primary-blue); font-size: 1.2rem; font-weight: 800; }
+    details.faq-item[open] summary::after { content: '−'; }
+    details.faq-item p { margin-top: 7px; font-size: 0.85rem; color: var(--text-muted); }
+
+    footer {
+      position: relative;
+      z-index: 5;
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Smart Threshold Skeleton Loader */
+    .skeleton-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(238, 244, 255, 0.94);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .skeleton-overlay.visible { opacity: 1; pointer-events: all; }
+    .skel-box {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1.5px solid #ffffff;
+      border-radius: 22px;
+    }
+    .skel-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.24), transparent);
+      animation: shimmerSweep 1.2s infinite ease-in-out;
+    }
+    @keyframes shimmerSweep { 100% { transform: translateX(100%); } }
+    .skel-header { width: 100%; max-width: 800px; height: 48px; margin-bottom: 18px; border-radius: 16px; }
+    .skel-upload { width: calc(100% - 140px); max-width: 520px; height: 135px; }
+    .skel-pills {
+      width: calc(100% - 150px);
+      max-width: 470px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 52px;
+    }
+    .skel-pill { height: 44px; border-radius: 15px; }
+    .skel-btn { width: 220px; height: 42px; border-radius: 14px; margin-top: 38px; }
+    .skel-output { width: calc(100% - 140px); max-width: 520px; height: 118px; margin-top: 38px; }
+
+    @media (max-width: 680px) {
+      .studio-shell { padding: 14px 10px 24px; border-radius: 24px; }
+      .glass-card { width: calc(100% - 88px); padding: 15px; }
+      .format-hub { width: calc(100% - 96px); gap: 8px; margin-top: 46px; }
+      .format-node { font-size: 0.8rem; padding: 10px 4px; }
+      .action-bar { width: calc(100% - 116px); max-width: 260px; margin-top: 34px; flex-direction: column; }
+      .quality-control-pill { width: 100%; justify-content: space-between; }
+      .convert-btn { width: 100%; justify-content: center; }
+      .output-item-row { flex-direction: column; align-items: stretch; }
+      .download-btn { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Luminous Blurred 3D Spheres -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Automatic Smart Skeleton Loader -->
+  <div class="skeleton-overlay" id="skeletonOverlay" aria-hidden="true">
+    <div class="skel-box skel-header"></div>
+    <div class="skel-box skel-upload"></div>
+    <div class="skel-pills">
+      <div class="skel-box skel-pill"></div>
+      <div class="skel-box skel-pill"></div>
+      <div class="skel-box skel-pill"></div>
+      <div class="skel-box skel-pill"></div>
+    </div>
+    <div class="skel-box skel-btn"></div>
+    <div class="skel-box skel-output"></div>
+  </div>
+
+  <!-- Main Luminous Frosted Glass Studio -->
+  <div class="studio-shell">
+    <header>
+      <a href="../" class="brand" aria-label="Smart Tools Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 64 64" fill="none">
+            <rect x="12" y="12" width="17" height="17" rx="4.5" fill="#ffffff"/>
+            <rect x="35" y="12" width="17" height="17" rx="4.5" fill="#ffffff" fill-opacity="0.85"/>
+            <rect x="12" y="35" width="17" height="17" rx="4.5" fill="#ffffff" fill-opacity="0.85"/>
+            <path d="M43.5 33L46 41L54 43.5L46 46L43.5 54L41 46L33 43.5L41 41L43.5 33Z" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span>Video to Audio</span>
+        <span class="brand-slash">//</span>
+      </a>
+      <span class="header-tagline">Extract MP3, WAV, OGG &amp; M4A instantly</span>
+    </header>
+
+    <!-- Main Interactive Pipeline Stage -->
+    <main class="pipeline-stage" id="pipelineStage">
+
+      <!-- Dynamic 8x 3D Glass Pipes SVG -->
+      <svg id="pipeSvg" aria-hidden="true">
+        <defs>
+          <linearGradient id="luminousWaveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#06b6d4" />
+            <stop offset="50%" stop-color="#2563eb" />
+            <stop offset="100%" stop-color="#7c3aed" />
+          </linearGradient>
+        </defs>
+
+        <g id="topPipesGroup"></g>
+        <g id="bottomPipesGroup"></g>
+      </svg>
+
+      <!-- TOP BOX: Upload Video File -->
+      <section class="glass-card upload-box" id="uploadBox" aria-label="Upload Video File">
+        <input type="file" id="videoInput" accept="video/*,.mp4,.mkv,.mov,.webm,.avi" hidden />
+
+        <div id="uploadEmptyState">
+          <div class="upload-icon-wrap">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+          </div>
+          <div class="upload-title">Click or Drag &amp; Drop Video File Here</div>
+          <div class="upload-sub">Supports MP4, MKV, MOV, WebM &amp; AVI — Local Browser Audio Engine</div>
+        </div>
+
+        <div class="file-item-row" id="filePreviewRow" style="display:none;">
+          <div class="thumb-frame">
+            <video id="hiddenVideo" muted playsinline></video>
+          </div>
+          <div class="file-meta">
+            <div class="file-name" id="fileNameText">video.mp4</div>
+            <div class="file-stats" id="fileStatsText">0 MB • Ready</div>
+          </div>
+          <button type="button" class="mini-btn" id="changeFileBtn">Change</button>
+        </div>
+      </section>
+
+      <!-- MIDDLE NODES: 4 Format Buttons -->
+      <div class="format-hub" id="formatHub" role="group" aria-label="Select Output Audio Format">
+        <button type="button" class="format-node selected" data-format="mp3" id="node-0">MP3</button>
+        <button type="button" class="format-node" data-format="wav" id="node-1">WAV</button>
+        <button type="button" class="format-node" data-format="ogg" id="node-2">OGG</button>
+        <button type="button" class="format-node" data-format="m4a" id="node-3">M4A</button>
+      </div>
+
+      <!-- ACTION CONTROLS -->
+      <div class="action-bar" id="actionBar">
+        <div class="quality-control-pill">
+          <label for="bitrateSelect">Bitrate:</label>
+          <select id="bitrateSelect" class="quality-select" aria-label="Audio Bitrate">
+            <option value="128">128 kbps</option>
+            <option value="192" selected>192 kbps</option>
+            <option value="320">320 kbps</option>
+          </select>
+        </div>
+
+        <button type="button" class="convert-btn" id="extractBtn" disabled>
+          <span id="extractBtnLabel">Extract Audio</span>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- BOTTOM BOX: Extracted Audio Output Box -->
+      <section class="glass-card output-box" id="outputBox" aria-live="polite">
+        <span class="side-port left is-armed" id="leftOutputPort" aria-hidden="true"></span>
+        <span class="side-port right" id="rightOutputPort" aria-hidden="true"></span>
+
+        <div class="output-placeholder" id="outputPlaceholder">
+          <div class="port-indicator">
+            <span class="dot-pulse"></span>
+            <span id="readyPortLabel">MP3 Pipeline Ready</span>
+          </div>
+          <span>Upload a video, pick MP3, WAV, OGG or M4A, and click Extract Audio</span>
+        </div>
+
+        <div class="proc-shimmer-box" id="procShimmerBox">
+          <div class="port-indicator" style="margin: 0 auto;">
+            <span class="dot-pulse"></span>
+            <span id="statusText">Flowing through MP3 encoder...</span>
+          </div>
+          <div class="shimmer-bar lg"></div>
+          <div class="shimmer-bar sm"></div>
+        </div>
+
+        <div class="audio-result-wrapper" id="audioResultWrapper">
+          <div class="player-shell">
+            <audio id="audioPlayer" controls></audio>
+          </div>
+          <div class="output-item-row">
+            <div class="result-info">
+              <div class="file-name" id="outFileName">audio.mp3</div>
+              <span class="size-pill" id="outMetaBadge">MP3 • 192 kbps</span>
+            </div>
+            <a id="downloadLink" download="audio.mp3" class="download-btn">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              <span id="downloadBtnText">Download MP3</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- On-Page SEO Section -->
+  <section class="seo-content-wrapper" aria-label="Converter Features and Frequently Asked Questions">
+    <article class="seo-card">
+      <h1>Free Online Video to Audio Extractor — MP3, WAV, OGG &amp; M4A</h1>
+      <p>
+        Need to extract background music, voiceovers, podcasts, or soundtracks from a video? Smart Tools decodes your video directly inside your browser and encodes genuine <strong>MP3</strong>, <strong>WAV</strong>, <strong>OGG</strong>, or <strong>M4A</strong> audio files with zero quality loss and complete privacy.
+      </p>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <h3>Real Binary Encoding</h3>
+          <p>Uses true LAME MP3, 16-bit PCM WAV, Opus OGG, and AAC/M4A encoders so files play on every phone, car stereo, and editor.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Custom Studio Bitrates</h3>
+          <p>Export lightweight 128 kbps audio for sharing or lossless uncompressed WAV and 320 kbps MP3 for professional production.</p>
+        </div>
+        <div class="feature-item">
+          <h3>100% Browser-Side Privacy</h3>
+          <p>Zero server uploads. Every video is decoded and converted locally in memory on your device for instant speed.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="seo-card">
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <details class="faq-item" open>
+        <summary>Are my videos uploaded to a server during audio extraction?</summary>
+        <p>No. Smart Tools runs 100% inside your web browser using the Web Audio API and LAME MP3 encoder. Your files never leave your computer or smartphone.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which audio formats can I download?</summary>
+        <p>You can convert and download real binary MP3 (128/192/320 kbps), uncompressed lossless 16-bit WAV, web-ready OGG, and Apple-compatible M4A files.</p>
+      </details>
+    </article>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Smart Tools // — Fast, Private &amp; Free Browser Utilities.</p>
+  </footer>
+
+  <script>
+    const canonicalEl = document.getElementById('canonicalLink');
+    if (canonicalEl && window.location.protocol.startsWith('http')) {
+      canonicalEl.href = window.location.origin + window.location.pathname;
+    }
+
+    const skeletonOverlay = document.getElementById('skeletonOverlay');
+    let skeletonShown = false;
+
+    const loaderTimer = setTimeout(() => {
+      skeletonOverlay.classList.add('visible');
+      skeletonShown = true;
+    }, 120);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      drawPipes();
+    });
+
+    window.addEventListener('load', () => {
+      clearTimeout(loaderTimer);
+      if (skeletonShown) {
+        setTimeout(() => skeletonOverlay.classList.remove('visible'), 300);
+      }
+      drawPipes();
+    });
+
+    const stage = document.getElementById('pipelineStage');
+    const uploadBox = document.getElementById('uploadBox');
+    const actionBar = document.getElementById('actionBar');
+    const outputBox = document.getElementById('outputBox');
+    const leftOutputPort = document.getElementById('leftOutputPort');
+    const rightOutputPort = document.getElementById('rightOutputPort');
+    const topPipesGroup = document.getElementById('topPipesGroup');
+    const bottomPipesGroup = document.getElementById('bottomPipesGroup');
+    const formatNodes = Array.from(document.querySelectorAll('.format-node'));
+    const readyPortLabel = document.getElementById('readyPortLabel');
+
+    let selectedIndex = 0; // MP3 default
+    let selectedFormat = 'mp3';
+
+    function drawPipes() {
+      const stageRect = stage.getBoundingClientRect();
+      const upRect = uploadBox.getBoundingClientRect();
+      const actRect = actionBar.getBoundingClientRect();
+      const outRect = outputBox.getBoundingClientRect();
+
+      topPipesGroup.innerHTML = '';
+      bottomPipesGroup.innerHTML = '';
+
+      /* --- 4 Top Pipes --- */
+      const upBottomY = upRect.bottom - stageRect.top;
+      const upCenterX = (upRect.left - stageRect.left) + upRect.width / 2;
+      const upSpread = Math.min(upRect.width * 0.54, 240);
+
+      formatNodes.forEach((node, idx) => {
+        const nRect = node.getBoundingClientRect();
+        const targetX = (nRect.left - stageRect.left) + nRect.width / 2;
+        const targetY = nRect.top - stageRect.top;
+
+        const startX = upCenterX - upSpread / 2 + (upSpread / 3) * idx;
+        const midY = upBottomY + (targetY - upBottomY) * 0.52;
+
+        const topD = `M ${startX} ${upBottomY} C ${startX} ${midY}, ${targetX} ${midY}, ${targetX} ${targetY}`;
+        createPipeLayers(topPipesGroup, topD, `top-pipe-${idx}`, idx === selectedIndex);
+      });
+
+      /* --- 4 Bottom Pipes --- */
+      const actLeft = actRect.left - stageRect.left;
+      const actRight = actRect.right - stageRect.left;
+      const actBottomY = actRect.bottom - stageRect.top;
+
+      const outLeftX = outRect.left - stageRect.left;
+      const outRightX = outRect.right - stageRect.left;
+      const outTopY = outRect.top - stageRect.top;
+      const outMidY = outTopY + outRect.height * 0.5;
+      const outCenterX = outLeftX + outRect.width / 2;
+
+      const isMobile = window.innerWidth <= 680;
+      const innerClearance = isMobile ? 12 : 16;
+      const outerSideOffset = isMobile ? 18 : 28;
+
+      const leftInnerLaneX = Math.max(26, actLeft - innerClearance);
+      const leftOuterLaneX = Math.max(8, outLeftX - outerSideOffset);
+
+      const rightInnerLaneX = Math.min(stageRect.width - 26, actRight + innerClearance);
+      const rightOuterLaneX = Math.min(stageRect.width - 8, outRightX + outerSideOffset);
+
+      formatNodes.forEach((node, idx) => {
+        const nRect = node.getBoundingClientRect();
+        const r = 9;
+        let bottomD = '';
+
+        if (idx === 0) {
+          const startX = nRect.left - stageRect.left;
+          const startY = (nRect.top - stageRect.top) + nRect.height * 0.5;
+          bottomD = `
+            M ${startX} ${startY}
+            L ${leftOuterLaneX + r} ${startY}
+            Q ${leftOuterLaneX} ${startY} ${leftOuterLaneX} ${startY + r}
+            L ${leftOuterLaneX} ${outMidY - r}
+            Q ${leftOuterLaneX} ${outMidY} ${leftOuterLaneX + r} ${outMidY}
+            L ${outLeftX} ${outMidY}
+          `;
+        } else if (idx === 3) {
+          const startX = nRect.right - stageRect.left;
+          const startY = (nRect.top - stageRect.top) + nRect.height * 0.5;
+          bottomD = `
+            M ${startX} ${startY}
+            L ${rightOuterLaneX - r} ${startY}
+            Q ${rightOuterLaneX} ${startY} ${rightOuterLaneX} ${startY + r}
+            L ${rightOuterLaneX} ${outMidY - r}
+            Q ${rightOuterLaneX} ${outMidY} ${rightOuterLaneX - r} ${outMidY}
+            L ${outRightX} ${outMidY}
+          `;
+        } else if (idx === 1) {
+          const startX = (nRect.left - stageRect.left) + nRect.width * 0.5;
+          const startY = nRect.bottom - stageRect.top;
+          const upperTurnY = startY + 20;
+          const lowerTurnY = actBottomY + 18;
+          const endX = outCenterX - Math.min(outRect.width * 0.16, 65);
+          const dir1 = leftInnerLaneX < startX ? -1 : 1;
+          const dir2 = endX < leftInnerLaneX ? -1 : 1;
+          bottomD = `
+            M ${startX} ${startY}
+            L ${startX} ${upperTurnY - r}
+            Q ${startX} ${upperTurnY} ${startX + dir1 * r} ${upperTurnY}
+            L ${leftInnerLaneX - dir1 * r} ${upperTurnY}
+            Q ${leftInnerLaneX} ${upperTurnY} ${leftInnerLaneX} ${upperTurnY + r}
+            L ${leftInnerLaneX} ${lowerTurnY - r}
+            Q ${leftInnerLaneX} ${lowerTurnY} ${leftInnerLaneX + dir2 * r} ${lowerTurnY}
+            L ${endX - dir2 * r} ${lowerTurnY}
+            Q ${endX} ${lowerTurnY} ${endX} ${lowerTurnY + r}
+            L ${endX} ${outTopY}
+          `;
+        } else if (idx === 2) {
+          const startX = (nRect.left - stageRect.left) + nRect.width * 0.5;
+          const startY = nRect.bottom - stageRect.top;
+          const upperTurnY = startY + 20;
+          const lowerTurnY = actBottomY + 18;
+          const endX = outCenterX + Math.min(outRect.width * 0.16, 65);
+          const dir1 = rightInnerLaneX < startX ? -1 : 1;
+          const dir2 = endX < rightInnerLaneX ? -1 : 1;
+          bottomD = `
+            M ${startX} ${startY}
+            L ${startX} ${upperTurnY - r}
+            Q ${startX} ${upperTurnY} ${startX + dir1 * r} ${upperTurnY}
+            L ${rightInnerLaneX - dir1 * r} ${upperTurnY}
+            Q ${rightInnerLaneX} ${upperTurnY} ${rightInnerLaneX} ${upperTurnY + r}
+            L ${rightInnerLaneX} ${lowerTurnY - r}
+            Q ${rightInnerLaneX} ${lowerTurnY} ${rightInnerLaneX + dir2 * r} ${lowerTurnY}
+            L ${endX - dir2 * r} ${lowerTurnY}
+            Q ${endX} ${lowerTurnY} ${endX} ${lowerTurnY + r}
+            L ${endX} ${outTopY}
+          `;
+        }
+
+        createPipeLayers(bottomPipesGroup, bottomD, `bottom-pipe-${idx}`, idx === selectedIndex);
+      });
+
+      updateArmedPorts();
+    }
+
+    function createPipeLayers(container, pathData, idPrefix, isArmed) {
+      const ns = 'http://www.w3.org/2000/svg';
+
+      const shadow = document.createElementNS(ns, 'path');
+      shadow.setAttribute('d', pathData);
+      shadow.setAttribute('class', 'pipe-tube-shadow');
+
+      const glass = document.createElementNS(ns, 'path');
+      glass.setAttribute('d', pathData);
+      glass.setAttribute('class', 'pipe-tube-glass');
+
+      const core = document.createElementNS(ns, 'path');
+      core.setAttribute('d', pathData);
+      core.setAttribute('id', `${idPrefix}-core`);
+      core.setAttribute('class', `pipe-tube-core ${isArmed ? 'is-armed' : ''}`);
+
+      const wave1 = document.createElementNS(ns, 'path');
+      wave1.setAttribute('d', pathData);
+      wave1.setAttribute('id', `${idPrefix}-wave1`);
+      wave1.setAttribute('class', `pipe-wave-primary ${isArmed ? 'is-armed' : ''}`);
+
+      const wave2 = document.createElementNS(ns, 'path');
+      wave2.setAttribute('d', pathData);
+      wave2.setAttribute('id', `${idPrefix}-wave2`);
+      wave2.setAttribute('class', `pipe-wave-secondary ${isArmed ? 'is-armed' : ''}`);
+
+      container.append(shadow, glass, core, wave1, wave2);
+    }
+
+    function updateArmedPorts() {
+      leftOutputPort.classList.toggle('is-armed', selectedIndex === 0);
+      rightOutputPort.classList.toggle('is-armed', selectedIndex === 3);
+    }
+
+    function setPipeFlowActive(idx, active) {
+      const topW1 = document.getElementById(`top-pipe-${idx}-wave1`);
+      const topW2 = document.getElementById(`top-pipe-${idx}-wave2`);
+      const botW1 = document.getElementById(`bottom-pipe-${idx}-wave1`);
+      const botW2 = document.getElementById(`bottom-pipe-${idx}-wave2`);
+
+      [topW1, topW2, botW1, botW2].forEach(el => {
+        if (el) el.classList.toggle('is-flowing', active);
+      });
+    }
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(drawPipes, 70);
+    });
+
+    const videoInput = document.getElementById('videoInput');
+    const uploadEmptyState = document.getElementById('uploadEmptyState');
+    const filePreviewRow = document.getElementById('filePreviewRow');
+    const hiddenVideo = document.getElementById('hiddenVideo');
+    const fileNameText = document.getElementById('fileNameText');
+    const fileStatsText = document.getElementById('fileStatsText');
+    const changeFileBtn = document.getElementById('changeFileBtn');
+    const bitrateSelect = document.getElementById('bitrateSelect');
+    const extractBtn = document.getElementById('extractBtn');
+    const extractBtnLabel = document.getElementById('extractBtnLabel');
+
+    const outputPlaceholder = document.getElementById('outputPlaceholder');
+    const procShimmerBox = document.getElementById('procShimmerBox');
+    const statusText = document.getElementById('statusText');
+    const audioResultWrapper = document.getElementById('audioResultWrapper');
+    const audioPlayer = document.getElementById('audioPlayer');
+    const outFileName = document.getElementById('outFileName');
+    const outMetaBadge = document.getElementById('outMetaBadge');
+    const downloadLink = document.getElementById('downloadLink');
+    const downloadBtnText = document.getElementById('downloadBtnText');
+
+    let selectedFile = null;
+    let currentAudioUrl = null;
+
+    formatNodes.forEach((node, idx) => {
+      node.addEventListener('click', () => {
+        formatNodes.forEach(n => n.classList.remove('selected'));
+        node.classList.add('selected');
+        selectedIndex = idx;
+        selectedFormat = node.dataset.format;
+        bitrateSelect.disabled = (selectedFormat === 'wav');
+        readyPortLabel.textContent = `${selectedFormat.toUpperCase()} Pipeline Ready`;
+
+        formatNodes.forEach((_, i) => {
+          const isMatch = (i === selectedIndex);
+          document.getElementById(`top-pipe-${i}-core`)?.classList.toggle('is-armed', isMatch);
+          document.getElementById(`bottom-pipe-${i}-core`)?.classList.toggle('is-armed', isMatch);
+          document.getElementById(`top-pipe-${i}-wave1`)?.classList.toggle('is-armed', isMatch);
+          document.getElementById(`top-pipe-${i}-wave2`)?.classList.toggle('is-armed', isMatch);
+          document.getElementById(`bottom-pipe-${i}-wave1`)?.classList.toggle('is-armed', isMatch);
+          document.getElementById(`bottom-pipe-${i}-wave2`)?.classList.toggle('is-armed', isMatch);
+        });
+        updateArmedPorts();
+      });
+    });
+
+    uploadBox.addEventListener('click', (e) => {
+      if (!selectedFile || e.target === changeFileBtn) videoInput.click();
+    });
+    changeFileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      videoInput.click();
+    });
+
+    uploadBox.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadBox.classList.add('drag-over');
+    });
+    uploadBox.addEventListener('dragleave', () => uploadBox.classList.remove('drag-over'));
+    uploadBox.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadBox.classList.remove('drag-over');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFileSelect(e.dataTransfer.files[0]);
+    });
+
+    videoInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleFileSelect(e.target.files[0]);
+        videoInput.value = '';
+      }
+    });
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function formatDuration(sec) {
+      if (!isFinite(sec)) return '';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function handleFileSelect(file) {
+      selectedFile = file;
+      const vidUrl = URL.createObjectURL(file);
+      hiddenVideo.src = vidUrl;
+      hiddenVideo.onloadedmetadata = () => {
+        hiddenVideo.currentTime = Math.min(1, hiddenVideo.duration / 2 || 0);
+        fileStatsText.textContent = `${formatBytes(file.size)} • Duration ${formatDuration(hiddenVideo.duration)}`;
+        drawPipes();
+      };
+
+      fileNameText.textContent = file.name;
+      fileStatsText.textContent = `${formatBytes(file.size)} • Loading video...`;
+      uploadEmptyState.style.display = 'none';
+      filePreviewRow.style.display = 'flex';
+      uploadBox.classList.add('has-files');
+      extractBtn.disabled = false;
+
+      outputBox.classList.remove('has-results', 'energy-received');
+      audioResultWrapper.classList.remove('active');
+      outputPlaceholder.style.display = 'flex';
+      drawPipes();
+    }
+
+    extractBtn.addEventListener('click', async () => {
+      if (!selectedFile) return;
+
+      extractBtn.disabled = true;
+      extractBtnLabel.textContent = 'Extracting...';
+
+      const activeIdx = selectedIndex;
+      setPipeFlowActive(activeIdx, true);
+      formatNodes[activeIdx]?.classList.add('pulse-hit');
+
+      outputPlaceholder.style.display = 'none';
+      audioResultWrapper.classList.remove('active');
+      outputBox.classList.remove('has-results', 'energy-received');
+      procShimmerBox.classList.add('active');
+      statusText.textContent = `Flowing through ${selectedFormat.toUpperCase()} encoder...`;
+      drawPipes();
+      setPipeFlowActive(activeIdx, true);
+
+      const minVisualFlow = new Promise(res => setTimeout(res, 1100));
+
+      try {
+        const arrayBuffer = await selectedFile.arrayBuffer();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioCtx();
+        const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+
+        const bitrate = parseInt(bitrateSelect.value, 10);
+        const baseName = selectedFile.name.replace(/\.[^/.]+$/, '');
+        let finalBlob = null;
+        let finalExt = selectedFormat;
+        let badgeInfo = '';
+
+        if (selectedFormat === 'wav') {
+          statusText.textContent = 'Encoding 16-bit PCM WAV...';
+          finalBlob = encodeWav(audioBuffer);
+          badgeInfo = `WAV • Lossless PCM • ${audioBuffer.sampleRate} Hz`;
+        } else if (selectedFormat === 'mp3') {
+          statusText.textContent = `Encoding ${bitrate} kbps MP3...`;
+          finalBlob = await encodeMp3Async(audioBuffer, bitrate);
+          badgeInfo = `MP3 • ${bitrate} kbps • ${audioBuffer.sampleRate} Hz`;
+        } else {
+          statusText.textContent = `Encoding ${selectedFormat.toUpperCase()} audio...`;
+          const encoded = await encodeMediaRecorderFormat(audioBuffer, selectedFormat, bitrate);
+          finalBlob = encoded.blob;
+          finalExt = encoded.ext;
+          badgeInfo = `${finalExt.toUpperCase()} • ${bitrate} kbps • ${audioBuffer.sampleRate} Hz`;
+        }
+
+        await audioCtx.close();
+        await minVisualFlow;
+
+        if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+        currentAudioUrl = URL.createObjectURL(finalBlob);
+
+        const outFullName = `${baseName}-audio.${finalExt}`;
+        audioPlayer.src = currentAudioUrl;
+        outFileName.textContent = outFullName;
+        outMetaBadge.textContent = `${badgeInfo} • ${formatBytes(finalBlob.size)}`;
+        downloadLink.href = currentAudioUrl;
+        downloadLink.download = outFullName;
+        downloadBtnText.textContent = `Download ${finalExt.toUpperCase()}`;
+
+        procShimmerBox.classList.remove('active');
+        outputBox.classList.add('has-results', 'energy-received');
+        audioResultWrapper.classList.add('active');
+        extractBtn.disabled = false;
+        extractBtnLabel.textContent = 'Extract Audio';
+        drawPipes();
+
+      } catch (err) {
+        console.error(err);
+        setPipeFlowActive(activeIdx, false);
+        formatNodes[activeIdx]?.classList.remove('pulse-hit');
+        procShimmerBox.classList.remove('active');
+        outputPlaceholder.style.display = 'flex';
+        outputPlaceholder.innerHTML = `<span style="color:#dc2626; font-weight:700;">Error: ${err.message || 'Could not decode video audio.'}</span>`;
+        extractBtn.disabled = false;
+        extractBtnLabel.textContent = 'Extract Audio';
+        drawPipes();
+      }
+    });
+
+    function encodeWav(audioBuffer) {
+      const numChannels = Math.min(2, audioBuffer.numberOfChannels);
+      const sampleRate = audioBuffer.sampleRate;
+      const length = audioBuffer.length;
+      const blockAlign = numChannels * 2;
+      const byteRate = sampleRate * blockAlign;
+      const dataSize = length * blockAlign;
+      const buffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buffer);
+
+      function writeStr(offset, str) {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      }
+
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + dataSize, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, byteRate, true);
+      view.setUint16(32, blockAlign, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, dataSize, true);
+
+      const left = audioBuffer.getChannelData(0);
+      const right = numChannels > 1 ? audioBuffer.getChannelData(1) : left;
+      let offset = 44;
+
+      for (let i = 0; i < length; i++) {
+        const sL = Math.max(-1, Math.min(1, left[i]));
+        view.setInt16(offset, sL < 0 ? sL * 0x8000 : sL * 0x7FFF, true);
+        offset += 2;
+        if (numChannels > 1) {
+          const sR = Math.max(-1, Math.min(1, right[i]));
+          view.setInt16(offset, sR < 0 ? sR * 0x8000 : sR * 0x7FFF, true);
+          offset += 2;
+        }
+      }
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+
+    function encodeMp3Async(audioBuffer, kbps) {
+      return new Promise((resolve) => {
+        const channels = Math.min(2, audioBuffer.numberOfChannels);
+        const sampleRate = audioBuffer.sampleRate;
+        const mp3encoder = new lamejs.Mp3Encoder(channels, sampleRate, kbps);
+        const mp3Data = [];
+
+        const leftF32 = audioBuffer.getChannelData(0);
+        const rightF32 = channels > 1 ? audioBuffer.getChannelData(1) : null;
+        const totalSamples = leftF32.length;
+
+        const leftI16 = new Int16Array(totalSamples);
+        const rightI16 = channels > 1 ? new Int16Array(totalSamples) : null;
+
+        for (let i = 0; i < totalSamples; i++) {
+          const l = Math.max(-1, Math.min(1, leftF32[i]));
+          leftI16[i] = l < 0 ? l * 0x8000 : l * 0x7FFF;
+          if (rightI16) {
+            const r = Math.max(-1, Math.min(1, rightF32[i]));
+            rightI16[i] = r < 0 ? r * 0x8000 : r * 0x7FFF;
+          }
+        }
+
+        const sampleBlockSize = 1152 * 40;
+        let index = 0;
+
+        function processChunk() {
+          const end = Math.min(index + sampleBlockSize, totalSamples);
+          for (; index < end; index += 1152) {
+            const leftChunk = leftI16.subarray(index, index + 1152);
+            const mp3buf = channels === 2
+              ? mp3encoder.encodeBuffer(leftChunk, rightI16.subarray(index, index + 1152))
+              : mp3encoder.encodeBuffer(leftChunk);
+            if (mp3buf.length > 0) mp3Data.push(mp3buf);
+          }
+
+          if (index < totalSamples) {
+            setTimeout(processChunk, 0);
+          } else {
+            const endBuf = mp3encoder.flush();
+            if (endBuf.length > 0) mp3Data.push(endBuf);
+            resolve(new Blob(mp3Data, { type: 'audio/mp3' }));
+          }
+        }
+        processChunk();
+      });
+    }
+
+    async function encodeMediaRecorderFormat(audioBuffer, targetFmt, kbps) {
+      const mimeCandidates = targetFmt === 'm4a'
+        ? ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus']
+        : ['audio/ogg;codecs=opus', 'audio/webm;codecs=opus'];
+
+      const chosenMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+      const actualExt = chosenMime.includes('mp4') ? 'm4a' : (chosenMime.includes('ogg') ? 'ogg' : 'webm');
+
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const dest = ctx.createMediaStreamDestination();
+      const source = ctx.createBufferSource();
+      source.buffer = audioBuffer;
+      source.connect(dest);
+
+      const recorder = new MediaRecorder(dest.stream, {
+        mimeType: chosenMime || undefined,
+        audioBitsPerSecond: kbps * 1000
+      });
+
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+      const donePromise = new Promise((resolve) => {
+        recorder.onstop = () => {
+          ctx.close();
+          resolve({ blob: new Blob(chunks, { type: chosenMime || 'audio/webm' }), ext: actualExt });
+        };
+      });
+
+      recorder.start();
+      source.start(0);
+      source.onended = () => { if (recorder.state !== 'inactive') recorder.stop(); };
+
+      return donePromise;
+    }
+  </script>
+</body>
+</html>

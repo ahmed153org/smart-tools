@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Master-Level Primary SEO Meta Tags -->
+  <title>Background Remover // Remove Image Background Instantly — Smart Tools</title>
+  <meta name="description" content="Remove photo backgrounds automatically with studio-grade AI precision and clean PNG transparency. 100% free and fast for portraits, products, jewelry, and logos." />
+  <meta name="keywords" content="smart tools, background remover, ai remove bg, transparent png, cutout image, free online background eraser" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Smart Tools" />
+  <meta name="theme-color" content="#dff1ff" />
+
+  <!-- Site Favicon (Browser Tab Icon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='50%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='14' y='14' width='15' height='15' rx='4' fill='%23ffffff'/%3E%3Crect x='35' y='14' width='15' height='15' rx='4' fill='%23ffffff' fill-opacity='0.85'/%3E%3Crect x='14' y='35' width='15' height='15' rx='4' fill='%23ffffff' fill-opacity='0.85'/%3E%3Cpath d='M42.5 33L44.8 40.2L52 42.5L44.8 44.8L42.5 52L40.2 44.8L33 42.5L40.2 40.2L42.5 33Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Dynamic Canonical URL -->
+  <link rel="canonical" id="canonicalLink" href="https://smarttools-bd.pages.dev/background-remover/" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Smart Tools" />
+  <meta property="og:title" content="Background Remover // Studio AI Transparent PNG Cutouts" />
+  <meta property="og:description" content="Erase image backgrounds automatically for portraits, products, jewelry, and logos and download crisp transparent PNGs for free." />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter Card Meta -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Background Remover // Smart Tools" />
+  <meta name="twitter:description" content="Instant AI background removal with full original resolution PNG download." />
+
+  <!-- Performance Preconnects -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://storage.googleapis.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Structured Data: WebApplication + BreadcrumbList + FAQPage (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Background Remover — Smart Tools",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and WebAssembly support",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Studio-grade AI photo background removal for people, products, jewelry, and logos",
+          "Full original resolution transparent PNG export",
+          "Encrypted processing with automatic local browser AI fallback"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "/" },
+          { "@type": "ListItem", "position": 2, "name": "Background Remover", "item": "/background-remover/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I remove the background from a photo for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upload your JPG, PNG, or WebP photo, click Remove Background, and download your transparent PNG cutout immediately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my photos stored on any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Images are processed securely via encrypted AI inference and discarded immediately after cutout generation, with local browser AI fallback."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --glass-border: rgba(255, 255, 255, 0.96);
+      --glass-shadow: 0 16px 40px rgba(30, 58, 138, 0.09), 0 4px 12px rgba(15, 23, 42, 0.05);
+      --primary-blue: #2563eb;
+      --electric-cyan: #06b6d4;
+      --vivid-violet: #7c3aed;
+      --emerald: #047857;
+      --emerald-bright: #10b981;
+      --emerald-glow: #34d399;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #d8eeff 0%, #eae2ff 48%, #ffe9d6 100%);
+      color: var(--text-dark);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 16px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Native Instant Touch & Tactile Button Physics (Eliminates Square Tap Box & 300ms Delay) */
+    a, button, summary, .upload-box, .bg-dot-btn, .change-btn, .download-btn, .remove-bg-btn {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    button:focus:not(:focus-visible),
+    a:focus:not(:focus-visible),
+    summary:focus:not(:focus-visible) {
+      outline: none;
+    }
+    .remove-bg-btn:active:not(:disabled):not(.is-working),
+    .download-btn:active,
+    .change-btn:active,
+    .bg-dot-btn:active {
+      transform: scale(0.965) translateZ(0) !important;
+      transition: transform 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+    }
+
+    /* Vibrant Luminous 3D Spheres */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transform: translate3d(0, 0, 0);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+    }
+    .orb-1 {
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle at 38% 38%, rgba(253, 224, 71, 0.95) 0%, rgba(249, 115, 22, 0.74) 48%, rgba(249, 115, 22, 0) 73%);
+      top: 1%;
+      left: 2%;
+    }
+    .orb-2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle at 40% 40%, rgba(56, 189, 248, 0.92) 0%, rgba(99, 102, 241, 0.72) 50%, rgba(99, 102, 241, 0) 74%);
+      bottom: 0%;
+      right: 1%;
+    }
+    .orb-3 {
+      width: 540px;
+      height: 540px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.36) 0%, rgba(192, 132, 252, 0.32) 45%, transparent 72%);
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Luminous Saturated Frosted Glass Studio */
+    .studio-shell {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 860px;
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 16px 24px 30px;
+      box-shadow: 0 24px 60px rgba(30, 41, 59, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    }
+    .brand-group {
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: nowrap;
+      gap: 9px;
+      width: 100%;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 800;
+      font-size: clamp(1rem, 2.6vw, 1.15rem);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--electric-cyan), var(--primary-blue), var(--vivid-violet));
+      display: inline-grid;
+      place-items: center;
+      box-shadow: 0 5px 12px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      flex-shrink: 0;
+    }
+    .brand-slash {
+      background: linear-gradient(135deg, var(--emerald-bright), var(--electric-cyan), var(--primary-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+    .header-tagline {
+      font-size: clamp(0.65rem, 1.8vw, 0.8rem);
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.2;
+      padding-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ============================================================
+       INTERACTIVE PIPELINE STAGE
+       ============================================================ */
+    .pipeline-stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #pipeSvg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .pipe-tube-shadow {
+      fill: none;
+      stroke: rgba(5, 150, 105, 0.20);
+      stroke-width: 14.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pipe-tube-glass {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.96);
+      stroke-width: 10.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pipe-tube-core {
+      fill: none;
+      stroke: rgba(16, 185, 129, 0.36);
+      stroke-width: 4.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 0.22s ease;
+    }
+    .pipe-tube-core.is-armed {
+      stroke: rgba(16, 185, 129, 0.62);
+    }
+
+    /* 100% GPU-Composited Luminous Emerald-Cyan Light Wave Layer */
+    .gpu-wave-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+    .gpu-wave-layer.is-flowing {
+      opacity: 1;
+    }
+    .gpu-wave-capsule {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 30px;
+      height: 6.5px;
+      margin-left: -15px;
+      margin-top: -3.25px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0) 0%, #059669 22%, #10b981 48%, #ffffff 72%, #34d399 88%, rgba(52, 211, 153, 0) 100%);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
+      will-change: transform, opacity;
+      opacity: 0;
+    }
+
+    /* Luminous Crystal Glass Cards */
+    .glass-card {
+      position: relative;
+      z-index: 3;
+      width: calc(100% - 140px);
+      max-width: 480px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.74));
+      border: 1.5px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: var(--glass-shadow), inset 0 1px 0 #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.12s ease;
+    }
+
+    /* TOP UPLOAD BOX */
+    .upload-box {
+      text-align: center;
+      cursor: pointer;
+      border: 2px dashed rgba(16, 185, 129, 0.45);
+    }
+    .upload-box.has-file {
+      cursor: default;
+      border-style: solid;
+      border-color: rgba(255, 255, 255, 0.96);
+      text-align: left;
+    }
+    .upload-box:not(.has-file):hover,
+    .upload-box.drag-over {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: var(--emerald-bright);
+      box-shadow: 0 20px 45px rgba(16, 185, 129, 0.18);
+    }
+    .upload-box:not(.has-file):active {
+      transform: scale(0.985) translateZ(0);
+    }
+
+    .upload-icon-wrap {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.22));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: grid;
+      place-items: center;
+      color: var(--emerald);
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.12);
+    }
+    .upload-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+    }
+    .upload-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .uploaded-preview-row {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #ffffff;
+      padding: 8px 11px;
+      border-radius: 14px;
+    }
+    .uploaded-preview-row.active {
+      display: flex;
+    }
+    .thumb-frame {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1.5px solid #ffffff;
+      background: #f1f5f9;
+      flex-shrink: 0;
+    }
+    .thumb-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .file-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .file-name {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+    .file-stats {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+    .change-btn {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.30);
+      color: var(--emerald);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.08s ease;
+    }
+    .change-btn:hover {
+      background: var(--emerald-bright);
+      color: #ffffff;
+    }
+
+    /* ============================================================
+       MIDDLE ACTION HUB: FIXED REMOVE BUTTON + SIDE DUSTBIN
+       ============================================================ */
+    .middle-action-zone {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 580px;
+      margin-top: 52px;
+      margin-bottom: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .remove-bg-btn {
+      position: relative;
+      width: 224px;
+      height: 48px;
+      background: linear-gradient(135deg, #059669 0%, #10b981 52%, #06b6d4 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 0 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: background 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.08s ease;
+      z-index: 4;
+      flex-shrink: 0;
+    }
+    .remove-bg-btn:hover:not(:disabled):not(.is-working) {
+      transform: translateY(-1.5px) translateZ(0);
+      box-shadow: 0 16px 36px rgba(16, 185, 129, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .remove-bg-btn:disabled:not(.is-working) {
+      opacity: 0.58;
+      cursor: not-allowed;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    .remove-bg-btn.is-working {
+      opacity: 1;
+      cursor: wait;
+      background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
+      color: #f8fafc;
+      box-shadow: 0 8px 20px rgba(71, 85, 105, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-nozzle {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #a7f3d0;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+      z-index: 5;
+      transition: background 0.2s ease;
+    }
+    .btn-nozzle.top { top: -6px; left: 50%; transform: translateX(-50%); }
+    .btn-nozzle.bottom { bottom: -6px; left: 50%; transform: translateX(-50%); }
+    .btn-nozzle.right { right: -6px; top: 50%; transform: translateY(-50%); }
+    .remove-bg-btn:not(:disabled) .btn-nozzle,
+    .remove-bg-btn.is-working .btn-nozzle {
+      background: #10b981;
+    }
+
+    /* Side Dustbin Station */
+    .dustbin-station {
+      position: absolute;
+      right: 18px;
+      top: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .pipe-drop-cuff {
+      width: 22px;
+      height: 8px;
+      border-radius: 3px 3px 6px 6px;
+      background: linear-gradient(180deg, #ffffff, #6ee7b7);
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.32);
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 6;
+    }
+
+    .scrap-layer {
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+    .scrap-layer.is-pouring {
+      opacity: 1;
+    }
+    .tower-scrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 4px;
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+      will-change: transform, opacity;
+    }
+
+    .dustbin-unit {
+      position: relative;
+      width: 48px;
+      height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: bottom center;
+      z-index: 5;
+      will-change: transform;
+    }
+
+    .dustbin-lid {
+      width: 50px;
+      height: 9px;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(135deg, #1e293b, #475569);
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.20);
+      position: relative;
+      transform-origin: calc(100% - 2px) bottom;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      z-index: 7;
+    }
+    .dustbin-lid::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 4px;
+      border-radius: 4px 4px 0 0;
+      background: #334155;
+    }
+
+    .dustbin-throat {
+      width: 40px;
+      height: 5px;
+      margin-top: 1px;
+      border-radius: 3px 3px 0 0;
+      background: #0f172a;
+      z-index: 2;
+    }
+
+    .dustbin-can {
+      width: 42px;
+      height: 40px;
+      border-radius: 2px 2px 11px 11px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(226, 232, 240, 0.86));
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14), inset 0 1px 0 #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+      z-index: 6;
+    }
+    .dustbin-can span {
+      width: 3px;
+      height: 22px;
+      border-radius: 99px;
+      background: rgba(71, 85, 105, 0.42);
+    }
+
+    .dustbin-label {
+      margin-top: 5px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.88);
+      padding: 1.5px 8px;
+      border-radius: 999px;
+      border: 1px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .dustbin-unit.is-open .dustbin-lid {
+      transform: rotate(82deg) translate3d(2px, -2px, 0);
+    }
+    .dustbin-unit.is-open .dustbin-can {
+      border-color: var(--emerald-bright);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28), inset 0 1px 0 #ffffff;
+    }
+
+    /* BOTTOM OUTPUT BOX */
+    .output-box {
+      min-height: 128px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: visible;
+    }
+    .output-box.has-result {
+      align-items: stretch;
+      text-align: left;
+    }
+    .output-box.energy-received {
+      background: rgba(255, 255, 255, 0.93);
+      border-color: var(--emerald-bright);
+      box-shadow: 0 20px 45px rgba(16, 185, 129, 0.18), inset 0 0 18px rgba(16, 185, 129, 0.09);
+    }
+
+    .top-output-port {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #a7f3d0;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+      z-index: 4;
+    }
+    .output-box.energy-received .top-output-port {
+      background: var(--emerald-bright);
+    }
+
+    .output-placeholder {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .port-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .dot-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      animation: pulseDot 1.4s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* Result Preview Inside Output Box */
+    .result-wrapper {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+    .result-wrapper.active {
+      display: flex;
+    }
+
+    .checkerboard-stage {
+      position: relative;
+      width: 100%;
+      height: 235px;
+      border-radius: 16px;
+      border: 1.5px solid #ffffff;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+    .checkerboard-stage.bg-white {
+      background: #ffffff;
+    }
+    .checkerboard-stage.bg-dark {
+      background: #0f172a;
+    }
+    .checkerboard-stage img {
+      max-width: 92%;
+      max-height: 212px;
+      object-fit: contain;
+    }
+
+    .bg-toggle-bar {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .bg-dot-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(15, 23, 42, 0.18);
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .bg-dot-btn.checker {
+      background-image: linear-gradient(45deg, #cbd5e1 25%, #fff 25%, #fff 75%, #cbd5e1 75%);
+      background-size: 8px 8px;
+    }
+    .bg-dot-btn.white { background: #ffffff; }
+    .bg-dot-btn.dark { background: #0f172a; }
+    .bg-dot-btn.active {
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28);
+    }
+
+    .result-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .result-badge-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .result-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+    .size-pill {
+      display: inline-block;
+      width: fit-content;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    .download-btn {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.32);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .download-btn:hover {
+      transform: translateY(-1.5px) translateZ(0);
+      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.44);
+    }
+
+    /* ============================================================
+       ON-PAGE SEO CONTENT & FAQ SECTION (Optimized Offscreen Rendering)
+       ============================================================ */
+    .seo-content-wrapper {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 860px;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      content-visibility: auto;
+      contain-intrinsic-size: 460px;
+    }
+    .seo-card {
+      background: rgba(255, 255, 255, 0.74);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 14px 36px rgba(30, 41, 59, 0.05);
+    }
+    .seo-card h1, .seo-card h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 9px;
+    }
+    .seo-card p {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .feature-item {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid #ffffff;
+      border-radius: 15px;
+      padding: 14px;
+    }
+    .feature-item h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+    .feature-item p {
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    details.faq-item {
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 12px 0;
+    }
+    details.faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    details.faq-item summary::after {
+      content: '+';
+      color: var(--emerald);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    details.faq-item[open] summary::after {
+      content: '−';
+    }
+    details.faq-item p {
+      margin-top: 7px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      position: relative;
+      z-index: 5;
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Smart Threshold Skeleton Loader (bfcache-Safe) */
+    .skeleton-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(238, 244, 255, 0.94);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .skeleton-overlay.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .skel-box {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid #ffffff;
+      border-radius: 22px;
+    }
+    .skel-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.24), transparent);
+      animation: shimmerSweep 1.15s infinite ease-in-out;
+    }
+    @keyframes shimmerSweep {
+      100% { transform: translateX(100%); }
+    }
+    .skel-header { width: 100%; max-width: 800px; height: 46px; margin-bottom: 18px; border-radius: 14px; }
+    .skel-upload { width: calc(100% - 140px); max-width: 480px; height: 132px; }
+    .skel-btn { width: 224px; height: 48px; border-radius: 999px; margin: 52px 0 112px; }
+    .skel-output { width: calc(100% - 140px); max-width: 480px; height: 128px; }
+
+    @media (max-width: 640px) {
+      .studio-shell {
+        padding: 14px 12px 24px;
+        border-radius: 24px;
+      }
+      .glass-card {
+        width: calc(100% - 28px);
+        padding: 15px;
+      }
+      .middle-action-zone {
+        justify-content: flex-start;
+        padding-left: 14px;
+        margin-top: 46px;
+        margin-bottom: 114px;
+      }
+      .remove-bg-btn {
+        width: 196px;
+        height: 44px;
+        font-size: 0.82rem;
+        padding: 0 12px;
+      }
+      .dustbin-station {
+        right: 10px;
+        top: 44px;
+      }
+      .dustbin-unit {
+        width: 42px;
+        height: 48px;
+      }
+      .dustbin-lid { width: 44px; }
+      .dustbin-throat { width: 35px; }
+      .dustbin-can { width: 37px; height: 35px; }
+      .result-footer-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .download-btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Vibrant Luminous 3D Spheres -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Automatic Smart Skeleton Loader -->
+  <div class="skeleton-overlay" id="skeletonOverlay" aria-hidden="true">
+    <div class="skel-box skel-header"></div>
+    <div class="skel-box skel-upload"></div>
+    <div class="skel-box skel-btn"></div>
+    <div class="skel-box skel-output"></div>
+  </div>
+
+  <!-- Main Luminous Saturated Frosted Glass Studio -->
+  <div class="studio-shell">
+    <header>
+      <div class="brand-group">
+        <a href="../" class="brand" aria-label="Smart Tools Home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 64 64" fill="none">
+              <rect x="12" y="12" width="17" height="17" rx="4.5" fill="#ffffff"/>
+              <rect x="35" y="12" width="17" height="17" rx="4.5" fill="#ffffff" fill-opacity="0.85"/>
+              <rect x="12" y="35" width="17" height="17" rx="4.5" fill="#ffffff" fill-opacity="0.85"/>
+              <path d="M43.5 33L46 41L54 43.5L46 46L43.5 54L41 46L33 43.5L41 41L43.5 33Z" fill="#ffffff"/>
+            </svg>
+          </span>
+          <span>Background Remover</span>
+          <span class="brand-slash">//</span>
+        </a>
+        <span class="header-tagline">Erase photo backgrounds with clean transparency</span>
+      </div>
+    </header>
+
+    <!-- Main Interactive Pipeline Stage -->
+    <main class="pipeline-stage" id="pipelineStage">
+
+      <!-- Static 3D Glass Pipes SVG -->
+      <svg id="pipeSvg" aria-hidden="true">
+        <g id="pipeInGroup"></g>
+        <g id="pipeOutGroup"></g>
+        <g id="pipeTrashGroup"></g>
+      </svg>
+
+      <!-- 100% GPU-Composited Green Light Wave Capsules -->
+      <div class="gpu-wave-layer" id="gpuWaveLayer" aria-hidden="true"></div>
+
+      <!-- TOP BOX: Image Upload Box -->
+      <section class="glass-card upload-box" id="uploadBox" aria-label="Upload Photo">
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" hidden />
+
+        <div id="uploadEmptyState">
+          <div class="upload-icon-wrap">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+            </svg>
+          </div>
+          <div class="upload-title">Click or Drag &amp; Drop Photo Here</div>
+          <div class="upload-sub">Supports JPG, PNG &amp; WebP — Studio AI (People, Jewelry, Products &amp; Logos)</div>
+        </div>
+
+        <div class="uploaded-preview-row" id="uploadedPreviewRow">
+          <div class="thumb-frame">
+            <img id="inputThumbImg" src="" alt="Uploaded preview" />
+          </div>
+          <div class="file-meta">
+            <div class="file-name" id="inputFileName">photo.jpg</div>
+            <div class="file-stats" id="inputFileStats">1080 × 1080 • 240 KB</div>
+          </div>
+          <button type="button" class="change-btn" id="changePhotoBtn">Change</button>
+        </div>
+      </section>
+
+      <!-- MIDDLE ZONE: Fixed Remove Background Button + Side Dustbin -->
+      <div class="middle-action-zone" id="middleActionZone">
+        <button type="button" class="remove-bg-btn" id="removeBgBtn" disabled>
+          <span class="btn-nozzle top" aria-hidden="true"></span>
+          <span class="btn-nozzle bottom" aria-hidden="true"></span>
+          <span class="btn-nozzle right" aria-hidden="true"></span>
+
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>
+          <span id="removeBgLabel">Remove Background</span>
+        </button>
+
+        <!-- Side Dustbin Station -->
+        <div class="dustbin-station" id="dustbinStation" aria-hidden="true">
+          <div class="pipe-drop-cuff" id="pipeDropCuff"></div>
+          <div class="scrap-layer" id="scrapLayer"></div>
+          <div class="dustbin-unit" id="dustbinUnit">
+            <div class="dustbin-lid"></div>
+            <div class="dustbin-throat"></div>
+            <div class="dustbin-can">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+          <span class="dustbin-label">Trash</span>
+        </div>
+      </div>
+
+      <!-- BOTTOM BOX: Transparent Output Box -->
+      <section class="glass-card output-box" id="outputBox" aria-live="polite">
+        <span class="top-output-port" aria-hidden="true"></span>
+
+        <div class="output-placeholder" id="outputPlaceholder">
+          <div class="port-indicator">
+            <span class="dot-pulse"></span>
+            <span id="statusBadgeText">Cutout Ready</span>
+          </div>
+          <span id="statusSubText">Upload a photo and click Remove Background</span>
+        </div>
+
+        <div class="result-wrapper" id="resultWrapper">
+          <div class="checkerboard-stage" id="checkerboardStage">
+            <div class="bg-toggle-bar" title="Preview background color">
+              <button type="button" class="bg-dot-btn checker active" data-bg="checker" aria-label="Transparent grid"></button>
+              <button type="button" class="bg-dot-btn white" data-bg="white" aria-label="White background"></button>
+              <button type="button" class="bg-dot-btn dark" data-bg="dark" aria-label="Dark background"></button>
+            </div>
+            <img id="outputResultImg" src="" alt="Transparent cutout result" />
+          </div>
+
+          <div class="result-footer-bar">
+            <div class="result-badge-group">
+              <div class="result-title" id="outputFileName">cutout.png</div>
+              <span class="size-pill" id="outputStatsBadge">Transparent PNG • Studio AI Cutout</span>
+            </div>
+            <a href="#" download="cutout.png" class="download-btn" id="downloadPngBtn">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              <span>Download PNG</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- On-Page SEO Content & FAQ -->
+  <section class="seo-content-wrapper" aria-label="Background Remover Features and FAQ">
+    <article class="seo-card">
+      <h1>Free AI Image Background Remover — Instant Transparent PNG</h1>
+      <p>
+        Need to isolate a portrait, product, jewelry piece, or logo from a busy background? Smart Tools uses studio-grade AI segmentation to erase complex backgrounds cleanly and export a full-resolution <strong>transparent PNG</strong> in seconds.
+      </p>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <h3>Precision AI Subject Detection</h3>
+          <p>Accurately separates people, hair, jewelry, products, and logos even from complex backgrounds.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Instant Backdrop Preview</h3>
+          <p>Test your transparent cutout over checkerboard, pure white, or dark backgrounds before downloading.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Encrypted &amp; Zero Storage</h3>
+          <p>Your photos are processed securely with zero permanent storage and automatic local browser AI fallback.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="seo-card">
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <details class="faq-item" open>
+        <summary>What image formats are supported?</summary>
+        <p>You can upload JPG, PNG, and WebP photos. The final cutout is exported as a crisp full-resolution transparent PNG file.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Are my images saved on any server?</summary>
+        <p>No. Images are processed securely over encrypted connections and immediately discarded after generating your cutout.</p>
+      </details>
+    </article>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Smart Tools // — Fast, Private &amp; Free Browser Utilities.</p>
+  </footer>
+
+  <script>
+    const canonicalEl = document.getElementById('canonicalLink');
+    if (canonicalEl && window.location.protocol.startsWith('http')) {
+      canonicalEl.href = window.location.origin + window.location.pathname;
+    }
+
+    /* ============================================================
+       1. SMART THRESHOLD SKELETON LOADER (bfcache-Safe)
+       ============================================================ */
+    const skeletonOverlay = document.getElementById('skeletonOverlay');
+    let skeletonShown = false;
+
+    const loaderTimer = setTimeout(() => {
+      skeletonOverlay.classList.add('visible');
+      skeletonShown = true;
+    }, 120);
+
+    function resetSkeletonLoader() {
+      clearTimeout(loaderTimer);
+      skeletonOverlay.classList.remove('visible');
+      skeletonShown = false;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      drawPipes();
+    });
+
+    window.addEventListener('load', () => {
+      clearTimeout(loaderTimer);
+      if (skeletonShown) setTimeout(resetSkeletonLoader, 240);
+      drawPipes();
+      setTimeout(() => { getMediaPipeSegmenter().catch(() => {}); }, 400);
+    });
+    window.addEventListener('pageshow', resetSkeletonLoader);
+    window.addEventListener('pagehide', resetSkeletonLoader);
+
+    /* ============================================================
+       2. STATIC 3D GLASS PIPES + 100% GPU-COMPOSITED LIGHT WAVES
+       ============================================================ */
+    const stage = document.getElementById('pipelineStage');
+    const uploadBox = document.getElementById('uploadBox');
+    const removeBgBtn = document.getElementById('removeBgBtn');
+    const pipeDropCuff = document.getElementById('pipeDropCuff');
+    const outputBox = document.getElementById('outputBox');
+
+    const pipeInGroup = document.getElementById('pipeInGroup');
+    const pipeOutGroup = document.getElementById('pipeOutGroup');
+    const pipeTrashGroup = document.getElementById('pipeTrashGroup');
+    const gpuWaveLayer = document.getElementById('gpuWaveLayer');
+
+    let activeAnimations = [];
+
+    function drawPipes() {
+      const stageRect = stage.getBoundingClientRect();
+      const upRect = uploadBox.getBoundingClientRect();
+      const btnRect = removeBgBtn.getBoundingClientRect();
+      const cuffRect = pipeDropCuff.getBoundingClientRect();
+      const outRect = outputBox.getBoundingClientRect();
+
+      pipeInGroup.innerHTML = '';
+      pipeOutGroup.innerHTML = '';
+      pipeTrashGroup.innerHTML = '';
+
+      const isArmed = !removeBgBtn.disabled || removeBgBtn.classList.contains('is-working');
+
+      const upBottomY = upRect.bottom - stageRect.top;
+      const upCenterX = (upRect.left - stageRect.left) + upRect.width * 0.5;
+      const btnCenterX = (btnRect.left - stageRect.left) + btnRect.width * 0.5;
+      const btnTopY = btnRect.top - stageRect.top;
+      const midInY = upBottomY + (btnTopY - upBottomY) * 0.5;
+
+      const pipeInD = `M ${upCenterX} ${upBottomY} C ${upCenterX} ${midInY}, ${btnCenterX} ${midInY}, ${btnCenterX} ${btnTopY}`;
+      const pathInEl = createStaticPipeLayers(pipeInGroup, pipeInD, 'pipe-in', isArmed);
+
+      const btnBottomY = btnRect.bottom - stageRect.top;
+      const outCenterX = (outRect.left - stageRect.left) + outRect.width * 0.5;
+      const outTopY = outRect.top - stageRect.top;
+      const midOutY = btnBottomY + (outTopY - btnBottomY) * 0.5;
+
+      const pipeOutD = `M ${btnCenterX} ${btnBottomY} C ${btnCenterX} ${midOutY}, ${outCenterX} ${midOutY}, ${outCenterX} ${outTopY}`;
+      const pathOutEl = createStaticPipeLayers(pipeOutGroup, pipeOutD, 'pipe-out', isArmed);
+
+      const btnRightX = btnRect.right - stageRect.left;
+      const btnMidY = (btnRect.top - stageRect.top) + btnRect.height * 0.5;
+      const cuffCenterX = (cuffRect.left - stageRect.left) + cuffRect.width * 0.5;
+      const cuffTopY = (cuffRect.top - stageRect.top) + 2;
+
+      const verticalDrop = Math.max(12, cuffTopY - btnMidY);
+      const r = Math.min(12, verticalDrop * 0.65);
+
+      const pipeTrashD = `
+        M ${btnRightX} ${btnMidY}
+        L ${cuffCenterX - r} ${btnMidY}
+        Q ${cuffCenterX} ${btnMidY} ${cuffCenterX} ${btnMidY + r}
+        L ${cuffCenterX} ${cuffTopY}
+      `;
+      const pathTrashEl = createStaticPipeLayers(pipeTrashGroup, pipeTrashD, 'pipe-trash', isArmed);
+
+      buildGpuWaveCapsules([
+        { pathEl: pathInEl, count: 4, duration: 760 },
+        { pathEl: pathOutEl, count: 4, duration: 760 },
+        { pathEl: pathTrashEl, count: 5, duration: 840 }
+      ]);
+    }
+
+    function createStaticPipeLayers(container, pathData, idPrefix, isArmed) {
+      const ns = 'http://www.w3.org/2000/svg';
+
+      const shadow = document.createElementNS(ns, 'path');
+      shadow.setAttribute('d', pathData);
+      shadow.setAttribute('class', 'pipe-tube-shadow');
+
+      const glass = document.createElementNS(ns, 'path');
+      glass.setAttribute('d', pathData);
+      glass.setAttribute('class', 'pipe-tube-glass');
+
+      const core = document.createElementNS(ns, 'path');
+      core.setAttribute('d', pathData);
+      core.setAttribute('id', `${idPrefix}-core`);
+      core.setAttribute('class', `pipe-tube-core ${isArmed ? 'is-armed' : ''}`);
+
+      container.append(shadow, glass, core);
+      return core;
+    }
+
+    function buildGpuWaveCapsules(specs) {
+      const wasFlowing = gpuWaveLayer.classList.contains('is-flowing');
+      activeAnimations.forEach(anim => anim.cancel());
+      activeAnimations = [];
+      gpuWaveLayer.innerHTML = '';
+
+      const frag = document.createDocumentFragment();
+
+      specs.forEach(({ pathEl, count, duration }) => {
+        const totalLen = pathEl.getTotalLength();
+        if (totalLen <= 0) return;
+
+        const steps = 32;
+        const keyframes = [];
+        for (let s = 0; s <= steps; s++) {
+          const dist = (s / steps) * totalLen;
+          const pt = pathEl.getPointAtLength(dist);
+          const p1 = pathEl.getPointAtLength(Math.max(0, dist - 1.5));
+          const p2 = pathEl.getPointAtLength(Math.min(totalLen, dist + 1.5));
+          const deg = Math.atan2(p2.y - p1.y, p2.x - p1.x) * (180 / Math.PI);
+
+          let op = 1;
+          if (s <= 2) op = s / 2;
+          else if (s >= steps - 2) op = (steps - s) / 2;
+
+          keyframes.push({
+            transform: `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) rotate(${deg.toFixed(1)}deg)`,
+            opacity: op
+          });
+        }
+
+        for (let i = 0; i < count; i++) {
+          const cap = document.createElement('div');
+          cap.className = 'gpu-wave-capsule';
+          frag.appendChild(cap);
+
+          const anim = cap.animate(keyframes, {
+            duration,
+            iterations: Infinity,
+            delay: -(duration / count) * i,
+            easing: 'linear'
+          });
+          if (!wasFlowing) anim.pause();
+          activeAnimations.push(anim);
+        }
+      });
+
+      gpuWaveLayer.appendChild(frag);
+    }
+
+    function setGreenWaveFlow(active) {
+      gpuWaveLayer.classList.toggle('is-flowing', active);
+      activeAnimations.forEach(anim => {
+        if (active) anim.play();
+        else anim.pause();
+      });
+    }
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(drawPipes, 70);
+    });
+
+    /* ============================================================
+       3. 100% GPU-COMPOSITED CONTINUOUS TRASH POUR -> DUSTBIN
+       ============================================================ */
+    const scrapLayer = document.getElementById('scrapLayer');
+    const dustbinUnit = document.getElementById('dustbinUnit');
+    let sampledScrapColors = ['#34d399', '#60a5fa', '#fbbf24', '#f87171', '#a78bfa'];
+    let scrapEls = [];
+    let scrapAnims = [];
+    let dustbinWobbleAnim = null;
+
+    function initGpuScrapStream() {
+      scrapLayer.innerHTML = '';
+      scrapEls = [];
+      scrapAnims = [];
+
+      const count = 7;
+      const duration = 520;
+      const frag = document.createDocumentFragment();
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'tower-scrap';
+
+        const slabW = 12 + (i % 3) * 3;
+        const slabH = 5 + (i % 2) * 3;
+        const dir = i % 2 === 0 ? 1 : -1;
+        const offsetX = ((i % 5) - 2) * 1.8;
+
+        el.style.width = `${slabW}px`;
+        el.style.height = `${slabH}px`;
+        el.style.marginLeft = `${-slabW / 2}px`;
+
+        const keyframes = [
+          { opacity: 0, transform: `translate3d(${offsetX}px, 0px, 0) rotate(0deg) scale(0.78)` },
+          { opacity: 1, offset: 0.16, transform: `translate3d(${offsetX + dir * 2.5}px, 8px, 0) rotate(${dir * 18}deg) scale(1)` },
+          { opacity: 1, offset: 0.80, transform: `translate3d(${offsetX + dir * 1.5}px, 34px, 0) rotate(${dir * 54}deg) scale(0.92)` },
+          { opacity: 0, transform: `translate3d(${offsetX + dir * 1}px, 46px, 0) rotate(${dir * 72}deg) scale(0.65)` }
+        ];
+
+        frag.appendChild(el);
+        scrapEls.push(el);
+
+        const anim = el.animate(keyframes, {
+          duration,
+          iterations: Infinity,
+          delay: -(duration / count) * i,
+          easing: 'ease-in'
+        });
+        anim.pause();
+        scrapAnims.push(anim);
+      }
+
+      scrapLayer.appendChild(frag);
+      applyScrapColors();
+
+      dustbinWobbleAnim = dustbinUnit.animate(
+        [
+          { transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1, 1)' },
+          { transform: 'translate3d(0, 2.5px, 0) rotate(6deg) scale(1.05, 0.94)' },
+          { transform: 'translate3d(0, -1px, 0) rotate(-5deg) scale(0.97, 1.03)' },
+          { transform: 'translate3d(0, 1.5px, 0) rotate(3deg) scale(1.02, 0.98)' },
+          { transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1, 1)' }
+        ],
+        { duration: 280, iterations: Infinity, easing: 'ease-in-out' }
+      );
+      dustbinWobbleAnim.pause();
+    }
+
+    function applyScrapColors() {
+      scrapEls.forEach((el, idx) => {
+        const color = sampledScrapColors[idx % sampledScrapColors.length];
+        el.style.background = `linear-gradient(135deg, ${color}, rgba(255,255,255,0.68))`;
+      });
+    }
+
+    function sampleImageBorderColorsFromBitmap(bitmap) {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 32;
+        c.height = 32;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(bitmap, 0, 0, 32, 32);
+        const pts = [[1, 1], [30, 1], [1, 30], [30, 30], [16, 1], [1, 16], [30, 16]];
+        const colors = [];
+        pts.forEach(([x, y]) => {
+          const d = ctx.getImageData(x, y, 1, 1).data;
+          if (d[3] > 20) colors.push(`rgb(${d[0]}, ${d[1]}, ${d[2]})`);
+        });
+        if (colors.length) {
+          sampledScrapColors = colors;
+          applyScrapColors();
+        }
+      } catch (_) {}
+    }
+
+    function startScrapDropAnimation() {
+      dustbinUnit.classList.add('is-open');
+      scrapLayer.classList.add('is-pouring');
+      scrapAnims.forEach(a => a.play());
+      if (dustbinWobbleAnim) dustbinWobbleAnim.play();
+    }
+
+    function stopScrapDropAnimation() {
+      scrapLayer.classList.remove('is-pouring');
+      scrapAnims.forEach(a => a.pause());
+      if (dustbinWobbleAnim) {
+        dustbinWobbleAnim.pause();
+        dustbinWobbleAnim.currentTime = 0;
+      }
+      dustbinUnit.classList.remove('is-open');
+    }
+
+    initGpuScrapStream();
+
+    /* ============================================================
+       4. FULL ORIGINAL RESOLUTION PNG COMPOSITOR
+       ============================================================ */
+    async function encodeCutoutPNGFullRes(origBitmap, maskCanvas) {
+      const outW = origBitmap.width;
+      const outH = origBitmap.height;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(maskCanvas, 0, 0, outW, outH);
+      ctx.globalCompositeOperation = 'source-in';
+      ctx.drawImage(origBitmap, 0, 0, outW, outH);
+      return await new Promise(res => canvas.toBlob(res, 'image/png'));
+    }
+
+    function withTimeout(promise, ms, label = 'Timeout') {
+      let timer;
+      const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(label)), ms);
+      });
+      return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+    }
+
+    /* ============================================================
+       5. STUDIO AI ENGINE (Cloudflare + BRIA RMBG-2.0 Primary, Browser AI Fallback)
+       ============================================================ */
+    const yieldFrame = () => new Promise(res => requestAnimationFrame(res));
+
+    function isolatePrimarySubjectMask(alphaArr, w, h) {
+      const total = w * h;
+      const visited = new Uint8Array(total);
+      const queue = new Int32Array(total);
+      const islands = [];
+      let maxIslandSize = 0;
+
+      for (let i = 0; i < total; i++) {
+        if (alphaArr[i] < 128 || visited[i]) continue;
+        let head = 0, tail = 0;
+        queue[tail++] = i;
+        visited[i] = 1;
+        const pixels = [];
+
+        while (head < tail) {
+          const p = queue[head++];
+          pixels.push(p);
+          const px = p % w;
+          const py = (p / w) | 0;
+
+          if (px > 0 && !visited[p - 1] && alphaArr[p - 1] >= 128) { visited[p - 1] = 1; queue[tail++] = p - 1; }
+          if (px < w - 1 && !visited[p + 1] && alphaArr[p + 1] >= 128) { visited[p + 1] = 1; queue[tail++] = p + 1; }
+          if (py > 0 && !visited[p - w] && alphaArr[p - w] >= 128) { visited[p - w] = 1; queue[tail++] = p - w; }
+          if (py < h - 1 && !visited[p + w] && alphaArr[p + w] >= 128) { visited[p + w] = 1; queue[tail++] = p + w; }
+        }
+        if (pixels.length > maxIslandSize) maxIslandSize = pixels.length;
+        islands.push(pixels);
+      }
+
+      const keepMask = new Uint8Array(total);
+      const minKeepSize = Math.max(40, Math.floor(maxIslandSize * 0.14));
+      for (const island of islands) {
+        if (island.length >= minKeepSize) {
+          for (let k = 0; k < island.length; k++) keepMask[island[k]] = 1;
+        }
+      }
+      for (let i = 0; i < total; i++) {
+        if (!keepMask[i] && alphaArr[i] < 210) alphaArr[i] = 0;
+      }
+    }
+
+    function buildMaskCanvas(rawAlpha, w, h, feather = false) {
+      const maskCanvas = document.createElement('canvas');
+      maskCanvas.width = w;
+      maskCanvas.height = h;
+      const maskCtx = maskCanvas.getContext('2d');
+      const maskImg = maskCtx.createImageData(w, h);
+      const mData = maskImg.data;
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const p = y * w + x;
+          let a = rawAlpha[p];
+          if (feather && x > 0 && y > 0 && x < w - 1 && y < h - 1) {
+            const sum =
+              rawAlpha[p - w - 1] + rawAlpha[p - w] + rawAlpha[p - w + 1] +
+              rawAlpha[p - 1]     + a * 2           + rawAlpha[p + 1] +
+              rawAlpha[p + w - 1] + rawAlpha[p + w] + rawAlpha[p + w + 1];
+            a = Math.round(sum / 10);
+          }
+          const idx = p * 4;
+          mData[idx] = 255;
+          mData[idx + 1] = 255;
+          mData[idx + 2] = 255;
+          mData[idx + 3] = a;
+        }
+      }
+      maskCtx.putImageData(maskImg, 0, 0);
+      return maskCanvas;
+    }
+
+    /* TIER 1: Cloudflare Function -> Hugging Face BRIA RMBG-2.0 */
+    async function tryCloudflareRmbgApi(origBitmap) {
+      statusBadgeText.textContent = 'Cloud Studio AI Running...';
+      statusSubText.textContent = 'BRIA RMBG-2.0 isolating fine details';
+
+      const maxDim = 1400;
+      const ratio = Math.min(maxDim / origBitmap.width, maxDim / origBitmap.height, 1);
+      const sw = Math.max(1, Math.round(origBitmap.width * ratio));
+      const sh = Math.max(1, Math.round(origBitmap.height * ratio));
+
+      const workCanvas = document.createElement('canvas');
+      workCanvas.width = sw;
+      workCanvas.height = sh;
+      workCanvas.getContext('2d').drawImage(origBitmap, 0, 0, sw, sh);
+      const inputBlob = await new Promise(res => workCanvas.toBlob(res, 'image/png'));
+
+      const apiRes = await fetch('/api/remove-bg', {
+        method: 'POST',
+        headers: { 'Content-Type': 'image/png' },
+        body: inputBlob
+      });
+
+      if (!apiRes.ok) throw new Error('Cloud API busy or token not configured');
+
+      const apiBlob = await apiRes.blob();
+      const cutBitmap = await createImageBitmap(apiBlob);
+      const c = document.createElement('canvas');
+      c.width = sw;
+      c.height = sh;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(cutBitmap, 0, 0, sw, sh);
+      cutBitmap.close();
+
+      const d = ctx.getImageData(0, 0, sw, sh).data;
+      const rawAlpha = new Uint8ClampedArray(sw * sh);
+      for (let i = 0; i < rawAlpha.length; i++) rawAlpha[i] = d[i * 4 + 3];
+
+      return buildMaskCanvas(rawAlpha, sw, sh, false);
+    }
+
+    /* TIER 2: Browser Portrait AI (MediaPipe GPU) */
+    let mpSegmenterPromise = null;
+    function getMediaPipeSegmenter() {
+      if (!mpSegmenterPromise) {
+        mpSegmenterPromise = (async () => {
+          const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm');
+          const { ImageSegmenter, FilesetResolver } = vision;
+          const fileset = await FilesetResolver.forVisionTasks(
+            'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+          );
+          const modelUrl = 'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite';
+          try {
+            return await ImageSegmenter.createFromOptions(fileset, {
+              baseOptions: { modelAssetPath: modelUrl, delegate: 'GPU' },
+              outputCategoryMask: false,
+              outputConfidenceMasks: true
+            });
+          } catch (_) {
+            return await ImageSegmenter.createFromOptions(fileset, {
+              baseOptions: { modelAssetPath: modelUrl, delegate: 'CPU' },
+              outputCategoryMask: false,
+              outputConfidenceMasks: true
+            });
+          }
+        })().catch((err) => { mpSegmenterPromise = null; throw err; });
+      }
+      return mpSegmenterPromise;
+    }
+
+    async function tryMediaPipeMask(origBitmap) {
+      const segmenter = await getMediaPipeSegmenter();
+      await yieldFrame();
+
+      const maxDim = 512;
+      const ratio = Math.min(maxDim / origBitmap.width, maxDim / origBitmap.height, 1);
+      const sw = Math.max(1, Math.round(origBitmap.width * ratio));
+      const sh = Math.max(1, Math.round(origBitmap.height * ratio));
+
+      const workCanvas = document.createElement('canvas');
+      workCanvas.width = sw;
+      workCanvas.height = sh;
+      workCanvas.getContext('2d').drawImage(origBitmap, 0, 0, sw, sh);
+
+      const result = segmenter.segment(workCanvas);
+      const confMask = result.confidenceMasks[0].getAsFloat32Array();
+
+      const total = sw * sh;
+      const rawAlpha = new Uint8ClampedArray(total);
+      let confidentHumanPixels = 0;
+
+      for (let i = 0; i < total; i++) {
+        const c = confMask[i];
+        const norm = c <= 0.45 ? 0 : c >= 0.82 ? 1 : (c - 0.45) / 0.37;
+        const val = Math.round(norm * 255);
+        rawAlpha[i] = val;
+        if (c > 0.78) confidentHumanPixels++;
+      }
+      if (result.close) result.close();
+
+      if (confidentHumanPixels < total * 0.04) {
+        throw new Error('Non-human object detected');
+      }
+
+      await yieldFrame();
+      isolatePrimarySubjectMask(rawAlpha, sw, sh);
+      return buildMaskCanvas(rawAlpha, sw, sh, true);
+    }
+
+    /* TIER 3: Browser General Object AI Fallback (ISNet FP16) */
+    let imglyModulePromise = null;
+    function getImglyModule() {
+      if (!imglyModulePromise) {
+        imglyModulePromise = import('https://esm.sh/@imgly/background-removal@1.5.5')
+          .catch(() => import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm'))
+          .catch((err) => { imglyModulePromise = null; throw err; });
+      }
+      return imglyModulePromise;
+    }
+
+    async function tryImglyMask(origBitmap) {
+      statusBadgeText.textContent = 'Browser Studio AI Running...';
+      statusSubText.textContent = 'Isolating object locally inside your browser';
+
+      const mod = await getImglyModule();
+      const removeFn = mod.removeBackground || mod.default;
+      if (!removeFn) throw new Error('Imgly unavailable');
+
+      const maxDim = 960;
+      const ratio = Math.min(maxDim / origBitmap.width, maxDim / origBitmap.height, 1);
+      const sw = Math.max(1, Math.round(origBitmap.width * ratio));
+      const sh = Math.max(1, Math.round(origBitmap.height * ratio));
+
+      const workCanvas = document.createElement('canvas');
+      workCanvas.width = sw;
+      workCanvas.height = sh;
+      workCanvas.getContext('2d').drawImage(origBitmap, 0, 0, sw, sh);
+      const inputBlob = await new Promise(res => workCanvas.toBlob(res, 'image/png'));
+
+      const cutBlob = await removeFn(inputBlob, {
+        model: 'isnet_fp16',
+        output: { format: 'image/png', quality: 1 }
+      });
+
+      const cutBitmap = await createImageBitmap(cutBlob);
+      const c = document.createElement('canvas');
+      c.width = sw;
+      c.height = sh;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(cutBitmap, 0, 0, sw, sh);
+      cutBitmap.close();
+
+      const d = ctx.getImageData(0, 0, sw, sh).data;
+      const rawAlpha = new Uint8ClampedArray(sw * sh);
+      for (let i = 0; i < rawAlpha.length; i++) rawAlpha[i] = d[i * 4 + 3];
+
+      return buildMaskCanvas(rawAlpha, sw, sh, false);
+    }
+
+    async function processBackgroundRemovalSafe(file) {
+      const origBitmap = await createImageBitmap(file);
+      let maskCanvas = null;
+
+      try {
+        maskCanvas = await withTimeout(tryCloudflareRmbgApi(origBitmap), 18000);
+      } catch (_) {
+        try {
+          maskCanvas = await withTimeout(tryMediaPipeMask(origBitmap), 3000);
+        } catch (__) {
+          maskCanvas = await withTimeout(tryImglyMask(origBitmap), 30000);
+        }
+      }
+
+      const blob = await encodeCutoutPNGFullRes(origBitmap, maskCanvas);
+      origBitmap.close();
+      return blob;
+    }
+
+    /* ============================================================
+       6. UPLOAD & INTERACTIVE WORKFLOW
+       ============================================================ */
+    const fileInput = document.getElementById('fileInput');
+    const uploadEmptyState = document.getElementById('uploadEmptyState');
+    const uploadedPreviewRow = document.getElementById('uploadedPreviewRow');
+    const inputThumbImg = document.getElementById('inputThumbImg');
+    const inputFileName = document.getElementById('inputFileName');
+    const inputFileStats = document.getElementById('inputFileStats');
+    const changePhotoBtn = document.getElementById('changePhotoBtn');
+
+    const outputPlaceholder = document.getElementById('outputPlaceholder');
+    const statusBadgeText = document.getElementById('statusBadgeText');
+    const statusSubText = document.getElementById('statusSubText');
+    const resultWrapper = document.getElementById('resultWrapper');
+    const checkerboardStage = document.getElementById('checkerboardStage');
+    const outputResultImg = document.getElementById('outputResultImg');
+    const outputFileName = document.getElementById('outputFileName');
+    const outputStatsBadge = document.getElementById('outputStatsBadge');
+    const downloadPngBtn = document.getElementById('downloadPngBtn');
+
+    let currentItem = null;
+    let currentPreviewUrl = null;
+    let currentResultUrl = null;
+
+    uploadBox.addEventListener('click', () => {
+      if (!currentItem) fileInput.click();
+    });
+    changePhotoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+
+    uploadBox.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadBox.classList.add('drag-over');
+    });
+    uploadBox.addEventListener('dragleave', () => uploadBox.classList.remove('drag-over'));
+    uploadBox.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadBox.classList.remove('drag-over');
+      if (e.dataTransfer.files.length) handleSelectedFile(e.dataTransfer.files[0]);
+    });
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length) {
+        handleSelectedFile(fileInput.files[0]);
+        fileInput.value = '';
+      }
+    });
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    async function handleSelectedFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const bitmap = await createImageBitmap(file);
+      sampleImageBorderColorsFromBitmap(bitmap);
+
+      const width = bitmap.width;
+      const height = bitmap.height;
+      bitmap.close();
+
+      if (currentPreviewUrl) URL.revokeObjectURL(currentPreviewUrl);
+      currentPreviewUrl = URL.createObjectURL(file);
+
+      currentItem = {
+        file,
+        name: file.name,
+        baseName: file.name.replace(/\.[^/.]+$/, ''),
+        size: file.size,
+        width,
+        height
+      };
+
+      uploadBox.classList.add('has-file');
+      uploadEmptyState.style.display = 'none';
+      uploadedPreviewRow.classList.add('active');
+      inputThumbImg.src = currentPreviewUrl;
+      inputFileName.textContent = file.name;
+      inputFileStats.textContent = `${width} × ${height} • ${formatBytes(file.size)}`;
+
+      removeBgBtn.disabled = false;
+      drawPipes();
+    }
+
+    document.querySelectorAll('.bg-dot-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.bg-dot-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        checkerboardStage.classList.remove('bg-white', 'bg-dark');
+        if (btn.dataset.bg === 'white') checkerboardStage.classList.add('bg-white');
+        if (btn.dataset.bg === 'dark') checkerboardStage.classList.add('bg-dark');
+      });
+    });
+
+    removeBgBtn.addEventListener('click', async () => {
+      if (!currentItem || removeBgBtn.classList.contains('is-working')) return;
+
+      removeBgBtn.disabled = true;
+      removeBgBtn.classList.add('is-working');
+
+      statusBadgeText.textContent = 'Removing Background...';
+      statusSubText.textContent = 'Isolating subject at full original resolution';
+      resultWrapper.classList.remove('active');
+      outputBox.classList.remove('has-result');
+      outputPlaceholder.style.display = 'flex';
+
+      setGreenWaveFlow(true);
+      startScrapDropAnimation();
+
+      try {
+        const minVisualDuration = new Promise(res => setTimeout(res, 750));
+        const pngBlob = await processBackgroundRemovalSafe(currentItem.file);
+        await minVisualDuration;
+
+        if (pngBlob) {
+          if (currentResultUrl) URL.revokeObjectURL(currentResultUrl);
+          currentResultUrl = URL.createObjectURL(pngBlob);
+
+          const outName = `${currentItem.baseName}-no-bg.png`;
+          outputResultImg.src = currentResultUrl;
+          outputFileName.textContent = outName;
+          outputStatsBadge.textContent = `${currentItem.width}×${currentItem.height} PNG • ${formatBytes(pngBlob.size)}`;
+          downloadPngBtn.href = currentResultUrl;
+          downloadPngBtn.download = outName;
+
+          outputPlaceholder.style.display = 'none';
+          outputBox.classList.add('has-result', 'energy-received');
+          resultWrapper.classList.add('active');
+        }
+      } catch (err) {
+        statusBadgeText.textContent = 'Try Again';
+        statusSubText.textContent = 'Please click Remove Background once more.';
+      } finally {
+        stopScrapDropAnimation();
+        setGreenWaveFlow(false);
+        removeBgBtn.classList.remove('is-working');
+        removeBgBtn.disabled = false;
+        drawPipes();
+      }
+    });
+  </script>
+</body>
+</html>

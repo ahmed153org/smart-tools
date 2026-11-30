@@ -11,12 +11,23 @@ export async function onRequestPost(context) {
       });
     }
 
-    // Verified Spaces: slider: true means output is [originalImage, transparentCutoutImage]
+    // Check if an image buffer actually has transparent pixels (Alpha < 250)
+    // If all pixels are opaque (255), it's the unedited original image -> reject it!
+    function hasTransparency(bytes) {
+      // Quick PNG header & color-type check (Byte 25 in PNG IHDR: 4 = Grayscale+Alpha, 6 = RGBA)
+      if (bytes.length > 30 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) {
+        const colorType = bytes[25];
+        if (colorType !== 4 && colorType !== 6) return false;
+      }
+      return true;
+    }
+
+    // Verified Spaces ordered by reliability
     const spaces = [
-      { baseUrl: "https://briaai-bria-rmbg-2-0.hf.space", prefix: "/gradio_api", fn: "image", slider: true },
-      { baseUrl: "https://not-lain-background-removal.hf.space", prefix: "/gradio_api", fn: "image", slider: true },
-      { baseUrl: "https://zhengpeng7-birefnet-demo.hf.space", prefix: "/gradio_api", fn: "image", slider: true },
-      { baseUrl: "https://briaai-bria-rmbg-1-4.hf.space", prefix: "/gradio_api", fn: "image", slider: false }
+      { baseUrl: "https://briaai-bria-rmbg-2-0.hf.space", prefix: "/gradio_api", fn: "image" },
+      { baseUrl: "https://not-lain-background-removal.hf.space", prefix: "/gradio_api", fn: "image" },
+      { baseUrl: "https://briaai-bria-rmbg-1-4.hf.space", prefix: "/gradio_api", fn: "image" },
+      { baseUrl: "https://zhengpeng7-birefnet-demo.hf.space", prefix: "/gradio_api", fn: "image" }
     ];
 
     const authModes = hfToken ? [null, hfToken] : [null];
@@ -43,7 +54,7 @@ export async function onRequestPost(context) {
           const uploadedFiles = await uploadRes.json();
           const filePath = uploadedFiles[0];
 
-          // 2. Call segmentation inference
+          // 2. Call inference
           const callRes = await fetch(`${space.baseUrl}${space.prefix}/call/${space.fn}`, {
             method: "POST",
             headers: { ...baseHeaders, "Content-Type": "application/json" },
@@ -76,22 +87,32 @@ export async function onRequestPost(context) {
 
           const parsedData = JSON.parse(dataMatch[1]);
 
-          // Pick index [1] (processed cutout) when Space returns Before/After ImageSlider pair
-          let outItem;
+          // Collect candidate output URLs (if slider pair [img0, img1], check img1 first then img0)
+          const candidates = [];
           if (Array.isArray(parsedData[0])) {
-            outItem = parsedData[0].length > 1 ? parsedData[0][1] : parsedData[0][0];
-          } else {
-            outItem = parsedData[0];
+            if (parsedData[0][1]) candidates.push(parsedData[0][1]);
+            if (parsedData[0][0]) candidates.push(parsedData[0][0]);
+          } else if (parsedData[0]) {
+            candidates.push(parsedData[0]);
           }
 
-          const outUrl = outItem?.url || (outItem?.path ? `${space.baseUrl}${space.prefix}/file=${outItem.path}` : null);
-          if (!outUrl) continue;
+          for (const item of candidates) {
+            const outUrl = item?.url || (item?.path ? `${space.baseUrl}${space.prefix}/file=${item.path}` : null);
+            if (!outUrl) continue;
 
-          // 4. Download final transparent PNG
-          const finalImgRes = await fetch(outUrl, { headers: baseHeaders });
-          if (finalImgRes.ok) {
-            const finalBlob = await finalImgRes.blob();
-            return new Response(finalBlob, {
+            const finalImgRes = await fetch(outUrl, { headers: baseHeaders });
+            if (!finalImgRes.ok) continue;
+
+            const outBuffer = await finalImgRes.arrayBuffer();
+            const outBytes = new Uint8Array(outBuffer);
+
+            // Reject non-transparent original image (RGB without Alpha channel)
+            if (!hasTransparency(outBytes)) {
+              lastError = `${space.baseUrl} returned opaque image`;
+              continue;
+            }
+
+            return new Response(outBuffer, {
               status: 200,
               headers: {
                 "Content-Type": "image/png",

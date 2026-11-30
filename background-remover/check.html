@@ -132,7 +132,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Native Instant Touch & Tactile Button Physics (Eliminates Square Tap Box & 300ms Delay) */
+    /* Native Instant Touch & Tactile Button Physics */
     a, button, summary, .upload-box, .bg-dot-btn, .change-btn, .download-btn, .remove-bg-btn {
       touch-action: manipulation;
       user-select: none;
@@ -147,7 +147,7 @@
     .download-btn:active,
     .change-btn:active,
     .bg-dot-btn:active {
-      transform: scale(0.965) translateZ(0) !important;
+      transform: scale(0.96) translateZ(0) !important;
       transition: transform 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
     }
 
@@ -446,6 +446,8 @@
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      clip-path: inset(0 round 999px);
+      -webkit-clip-path: inset(0 round 999px);
       transition: background 0.16s ease, color 0.16s ease, transform 0.08s ease;
     }
     .change-btn:hover {
@@ -454,7 +456,7 @@
     }
 
     /* ============================================================
-       MIDDLE ACTION HUB: FIXED REMOVE BUTTON + SIDE DUSTBIN
+       MIDDLE ACTION HUB: TRUE CAPSULE BUTTON + SIDE DUSTBIN
        ============================================================ */
     .middle-action-zone {
       position: relative;
@@ -486,19 +488,22 @@
       justify-content: center;
       gap: 8px;
       white-space: nowrap;
-      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-      transition: background 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.08s ease;
+      /* Locks button strictly to capsule shape & eliminates square highlight/shadow box */
+      clip-path: inset(0 round 999px);
+      -webkit-clip-path: inset(0 round 999px);
+      filter: drop-shadow(0 8px 18px rgba(16, 185, 129, 0.32));
+      transition: background 0.2s ease, filter 0.2s ease, opacity 0.2s ease, transform 0.08s ease;
       z-index: 4;
       flex-shrink: 0;
     }
     .remove-bg-btn:hover:not(:disabled):not(.is-working) {
       transform: translateY(-1.5px) translateZ(0);
-      box-shadow: 0 16px 36px rgba(16, 185, 129, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      filter: drop-shadow(0 12px 24px rgba(16, 185, 129, 0.46));
     }
     .remove-bg-btn:disabled:not(.is-working) {
       opacity: 0.58;
       cursor: not-allowed;
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.08));
     }
 
     .remove-bg-btn.is-working {
@@ -506,26 +511,26 @@
       cursor: wait;
       background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
       color: #f8fafc;
-      box-shadow: 0 8px 20px rgba(71, 85, 105, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      filter: drop-shadow(0 6px 14px rgba(71, 85, 105, 0.22));
     }
 
+    /* Flush internal port indicators inside the capsule edge */
     .btn-nozzle {
       position: absolute;
-      width: 11px;
-      height: 11px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: #a7f3d0;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+      background: rgba(255, 255, 255, 0.55);
       z-index: 5;
+      pointer-events: none;
       transition: background 0.2s ease;
     }
-    .btn-nozzle.top { top: -6px; left: 50%; transform: translateX(-50%); }
-    .btn-nozzle.bottom { bottom: -6px; left: 50%; transform: translateX(-50%); }
-    .btn-nozzle.right { right: -6px; top: 50%; transform: translateY(-50%); }
+    .btn-nozzle.top { top: 2px; left: 50%; transform: translateX(-50%); }
+    .btn-nozzle.bottom { bottom: 2px; left: 50%; transform: translateX(-50%); }
+    .btn-nozzle.right { right: 3px; top: 50%; transform: translateY(-50%); }
     .remove-bg-btn:not(:disabled) .btn-nozzle,
     .remove-bg-btn.is-working .btn-nozzle {
-      background: #10b981;
+      background: #a7f3d0;
     }
 
     /* Side Dustbin Station */
@@ -846,16 +851,18 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.32);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      clip-path: inset(0 round 999px);
+      -webkit-clip-path: inset(0 round 999px);
+      filter: drop-shadow(0 6px 14px rgba(16, 185, 129, 0.30));
+      transition: transform 0.16s ease, filter 0.16s ease;
     }
     .download-btn:hover {
       transform: translateY(-1.5px) translateZ(0);
-      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.44);
+      filter: drop-shadow(0 10px 20px rgba(16, 185, 129, 0.42));
     }
 
     /* ============================================================
-       ON-PAGE SEO CONTENT & FAQ SECTION (Optimized Offscreen Rendering)
+       ON-PAGE SEO CONTENT & FAQ SECTION
        ============================================================ */
     .seo-content-wrapper {
       position: relative;

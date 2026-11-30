@@ -1,5 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+<style>
+  *, *::before, *::after {
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-touch-callout: none !important;
+    outline: none !important;
+  }
+  a, button, select, input, summary, .tool-card, .glass-card, .upload-box, .format-node, .fmt-node, .remove-bg-btn, .download-btn, .change-btn {
+    touch-action: manipulation !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+  }
+  /* গ্লাস কার্ডের ভেতর ক্লিক করলে চারকোনা বক্স না বানিয়ে স্মুথ ফিডব্যাক */
+  a:active, button:active, .tool-card:active, .upload-box:active {
+    opacity: 0.86 !important;
+    transform: none !important;
+  }
+</style>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />

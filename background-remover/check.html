@@ -1,20 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <style>
+  /* ১. পুরো সাইটের ডিফল্ট চারকোনা টাচ বক্স ও আউটলাইন চিরতরে বন্ধ */
   *, *::before, *::after {
+    box-sizing: border-box;
     -webkit-tap-highlight-color: transparent !important;
     -webkit-touch-callout: none !important;
     outline: none !important;
   }
-  a, button, select, input, summary, .tool-card, .glass-card, .upload-box, .format-node, .fmt-node, .remove-bg-btn, .download-btn, .change-btn {
-    touch-action: manipulation !important;
+
+  /* ২. হেডিং, বাটন, কার্ড ও লেবেলে আঙুল লাগলে টেক্সট সিলেক্ট হওয়া বন্ধ */
+  body, header, nav, footer, h1, h2, h3, p, span, label, summary,
+  a, button, select, .tool-card, .glass-card, .upload-box, .format-node, .fmt-node {
     -webkit-user-select: none !important;
     user-select: none !important;
+    touch-action: manipulation;
   }
-  /* গ্লাস কার্ডের ভেতর ক্লিক করলে চারকোনা বক্স না বানিয়ে স্মুথ ফিডব্যাক */
-  a:active, button:active, .tool-card:active, .upload-box:active {
-    opacity: 0.86 !important;
-    transform: none !important;
+
+  /* ৩. শুধু ইনপুট বক্সে যেন টাইপ বা কপি করা যায় */
+  input, textarea {
+    -webkit-user-select: text !important;
+    user-select: text !important;
   }
 </style>
 <head>

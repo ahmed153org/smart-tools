@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>Audio Cutter &amp; Trimmer // Cut Audio with Waveform Graph — Smart Tools</title>
+  <meta name="description" content="Trim and cut MP3, WAV, OGG, and M4A audio files visually using an interactive waveform graph. Keep the exact same audio format with zero server upload." />
+  <meta name="keywords" content="smart tools, audio cutter, mp3 cutter online, trim audio waveform, cut wav file, ringtone maker, audio trimmer same format" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Smart Tools" />
+  <meta name="theme-color" content="#dff1ff" />
+
+  <!-- Site Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='50%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='14' y='14' width='15' height='15' rx='4' fill='%23ffffff'/%3E%3Crect x='35' y='14' width='15' height='15' rx='4' fill='%23ffffff' fill-opacity='0.85'/%3E%3Crect x='14' y='35' width='15' height='15' rx='4' fill='%23ffffff' fill-opacity='0.85'/%3E%3Cpath d='M42.5 33L44.8 40.2L52 42.5L44.8 44.8L42.5 52L40.2 44.8L33 42.5L40.2 40.2L42.5 33Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Dynamic Canonical URL -->
+  <link rel="canonical" id="canonicalLink" href="https://smarttools-bd.pages.dev/audio-cutter/" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Smart Tools" />
+  <meta property="og:title" content="Audio Cutter &amp; Trimmer // Visual Waveform Editor — Smart Tools" />
+  <meta property="og:description" content="Cut unwanted parts from any MP3, WAV, OGG, or M4A file visually with a live waveform graph and export in the exact same format." />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Performance Preconnects -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Reliable UMD MP3 Encoder -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js" defer></script>
+
+  <style>
+    :root {
+      --glass-border: rgba(255, 255, 255, 0.96);
+      --glass-shadow: 0 14px 34px rgba(30, 58, 138, 0.08), 0 4px 10px rgba(15, 23, 42, 0.04);
+      --primary-blue: #2563eb;
+      --electric-cyan: #06b6d4;
+      --vivid-violet: #7c3aed;
+      --neon-pink: #ec4899;
+      --emerald: #047857;
+      --emerald-bright: #10b981;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+    }
+
+     *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent !important;
+      -webkit-touch-callout: none !important;
+      -webkit-user-select: none !important;
+      user-select: none !important;
+      outline: none !important;
+    }
+
+    h1, h2, h3, p, span, label, .header-tagline, .upload-title, .upload-sub, .output-placeholder, .dustbin-label {
+      pointer-events: none !important;
+    }
+    a, button, summary, .upload-box, .wave-stage, .trim-handle, .preview-play-btn, .trim-btn, .download-btn, .change-btn {
+      touch-action: manipulation;
+      pointer-events: auto;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #d8eeff 0%, #eae2ff 48%, #ffe9d6 100%);
+      color: var(--text-dark);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 16px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transform: translate3d(0, 0, 0);
+    }
+    .orb { position: absolute; border-radius: 50%; }
+    .orb-1 {
+      width: 440px; height: 440px;
+      background: radial-gradient(circle at 38% 38%, rgba(253, 224, 71, 0.95) 0%, rgba(249, 115, 22, 0.74) 48%, rgba(249, 115, 22, 0) 73%);
+      top: 1%; left: 2%;
+    }
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle at 40% 40%, rgba(56, 189, 248, 0.92) 0%, rgba(99, 102, 241, 0.72) 50%, rgba(99, 102, 241, 0) 74%);
+      bottom: 0%; right: 1%;
+    }
+    .orb-3 {
+      width: 540px; height: 540px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.36) 0%, rgba(192, 132, 252, 0.32) 45%, transparent 72%);
+      top: 42%; left: 50%; transform: translate(-50%, -50%);
+    }
+
+    .studio-shell {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 860px;
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 16px 24px 30px;
+      box-shadow: 0 20px 50px rgba(30, 41, 59, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      transform: translate3d(0, 0, 0);
+    }
+
+    header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    }
+    .brand-group { display: flex; align-items: flex-end; flex-wrap: nowrap; gap: 9px; width: 100%; min-width: 0; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--text-dark);
+      font-weight: 800; font-size: clamp(1rem, 2.6vw, 1.15rem);
+      letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--electric-cyan), var(--primary-blue), var(--vivid-violet));
+      display: inline-grid; place-items: center;
+      box-shadow: 0 5px 12px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      flex-shrink: 0;
+    }
+    .brand-slash {
+      background: linear-gradient(135deg, var(--neon-pink), var(--vivid-violet), var(--primary-blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800;
+    }
+    .header-tagline {
+      font-size: clamp(0.65rem, 1.8vw, 0.8rem); font-weight: 600; color: var(--text-muted);
+      line-height: 1.2; padding-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .pipeline-stage { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; }
+
+    #pipeSvg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1; overflow: visible;
+    }
+    .pipe-tube-shadow { fill: none; stroke: rgba(124, 58, 237, 0.18); stroke-width: 14.5; stroke-linecap: round; stroke-linejoin: round; }
+    .pipe-tube-glass { fill: none; stroke: rgba(255, 255, 255, 0.96); stroke-width: 10.5; stroke-linecap: round; stroke-linejoin: round; }
+    .pipe-tube-core { fill: none; stroke: rgba(124, 58, 237, 0.34); stroke-width: 4.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.18s ease; }
+    .pipe-tube-core.is-armed { stroke: rgba(236, 72, 153, 0.56); }
+
+    .gpu-wave-layer {
+      position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      overflow: visible; opacity: 0; transition: opacity 0.1s ease;
+    }
+    .gpu-wave-layer.is-flowing { opacity: 1; }
+    .gpu-wave-capsule {
+      position: absolute; top: 0; left: 0; width: 30px; height: 6.5px;
+      margin-left: -15px; margin-top: -3.25px; border-radius: 99px;
+      background: linear-gradient(90deg, rgba(236, 72, 153, 0) 0%, #7c3aed 22%, #ec4899 48%, #ffffff 72%, #06b6d4 88%, rgba(6, 182, 212, 0) 100%);
+      will-change: transform, opacity; opacity: 0;
+    }
+
+    /* Glass Cards — Strict Width & Containment */
+    .glass-card {
+      position: relative; z-index: 3;
+      width: calc(100% - 110px); max-width: 520px; min-width: 0;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.82));
+      border: 1.5px solid var(--glass-border); border-radius: 22px; padding: 18px 20px;
+      box-shadow: var(--glass-shadow), inset 0 1px 0 #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .upload-box { text-align: center; cursor: pointer; border: 2px dashed rgba(124, 58, 237, 0.38); }
+    .upload-box.has-file { cursor: default; border-style: solid; border-color: rgba(255, 255, 255, 0.96); text-align: left; }
+    .upload-box:not(.has-file):hover, .upload-box.drag-over {
+      background: rgba(255, 255, 255, 0.97); border-color: var(--vivid-violet);
+      box-shadow: 0 20px 45px rgba(124, 58, 237, 0.16);
+    }
+
+    .upload-icon-wrap {
+      width: 48px; height: 48px; margin: 0 auto 10px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.20), rgba(124, 58, 237, 0.22));
+      border: 1px solid rgba(124, 58, 237, 0.30); display: grid; place-items: center;
+      color: var(--vivid-violet); box-shadow: 0 6px 14px rgba(124, 58, 237, 0.12);
+    }
+    .upload-title { font-size: 1.02rem; font-weight: 800; color: var(--text-dark); margin-bottom: 3px; }
+    .upload-sub { font-size: 0.82rem; color: var(--text-muted); }
+
+    .uploaded-preview-row {
+      display: none; align-items: center; gap: 10px; width: 100%; min-width: 0; overflow: hidden;
+      background: rgba(255, 255, 255, 0.92); border: 1px solid #ffffff;
+      padding: 8px 10px; border-radius: 14px;
+    }
+    .uploaded-preview-row.active { display: flex; }
+    .audio-badge-icon {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--vivid-violet), var(--neon-pink));
+      color: #ffffff; display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+    }
+    .file-meta { flex: 1 1 0; width: 0; min-width: 0; overflow: hidden; }
+    .file-name {
+      display: block; width: 100%; font-weight: 700; font-size: 0.85rem; color: var(--text-dark);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px;
+    }
+    .file-stats { font-size: 0.74rem; font-weight: 700; color: var(--vivid-violet); white-space: nowrap; }
+    .change-btn {
+      flex-shrink: 0;
+      background: rgba(124, 58, 237, 0.12); border: 1px solid rgba(124, 58, 237, 0.25);
+      color: var(--vivid-violet); padding: 6px 11px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      clip-path: inset(0 round 999px); -webkit-clip-path: inset(0 round 999px);
+      transition: background 0.16s ease, color 0.16s ease, opacity 0.12s ease;
+    }
+    .change-btn:hover { background: var(--vivid-violet); color: #ffffff; }
+    .change-btn:active { opacity: 0.82; }
+
+    /* Waveform Graph */
+    .waveform-editor-panel {
+      display: none; flex-direction: column; gap: 10px; width: 100%; min-width: 0;
+      margin-top: 12px; padding: 12px; border-radius: 16px;
+      background: rgba(248, 250, 252, 0.94); border: 1px solid #ffffff;
+    }
+    .waveform-editor-panel.active { display: flex; }
+
+    .wave-stage {
+      position: relative; width: 100%; height: 92px; border-radius: 13px;
+      background: #0f172a; border: 1.5px solid rgba(124, 58, 237, 0.35);
+      overflow: hidden; cursor: ew-resize; touch-action: none;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+    #waveCanvas { width: 100%; height: 100%; display: block; }
+
+    .cut-shade { position: absolute; top: 0; bottom: 0; background: rgba(15, 23, 42, 0.68); pointer-events: none; }
+    .cut-shade.left { left: 0; width: 0%; }
+    .cut-shade.right { right: 0; width: 0%; }
+
+    .keep-region-box {
+      position: absolute; top: 0; bottom: 0; left: 0%; width: 100%;
+      border-top: 2px solid #38bdf8; border-bottom: 2px solid #ec4899;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.12), rgba(236, 72, 153, 0.12));
+      pointer-events: none;
+    }
+
+    .playhead-line {
+      position: absolute; top: 0; bottom: 0; left: 0%; width: 2px;
+      background: #ffffff; box-shadow: 0 0 8px #ffffff, 0 0 12px #06b6d4;
+      pointer-events: none; opacity: 0; will-change: transform, opacity;
+    }
+    .playhead-line.active { opacity: 1; }
+
+    .laser-slice {
+      position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px;
+      background: #ffffff; box-shadow: 0 0 14px #ec4899, 0 0 24px #06b6d4;
+      pointer-events: none; opacity: 0; z-index: 8;
+    }
+    .laser-slice.slicing { animation: laserFlash 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes laserFlash {
+      0% { opacity: 0; transform: scaleY(0.1); }
+      35% { opacity: 1; transform: scaleY(1.05); }
+      100% { opacity: 0; transform: scaleY(1); }
+    }
+
+    .trim-handle {
+      position: absolute; top: 0; bottom: 0; width: 24px; margin-left: -12px;
+      cursor: ew-resize; display: flex; align-items: center; justify-content: center;
+      z-index: 6; touch-action: none;
+    }
+    .trim-handle-bar { width: 4px; height: 100%; border-radius: 99px; position: relative; }
+    .trim-handle.start .trim-handle-bar { background: #06b6d4; box-shadow: 0 0 10px rgba(6, 182, 212, 0.9); }
+    .trim-handle.end .trim-handle-bar { background: #ec4899; box-shadow: 0 0 10px rgba(236, 72, 153, 0.9); }
+    .trim-handle-grip {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 16px; height: 28px; border-radius: 6px; background: #ffffff;
+      border: 2px solid var(--vivid-violet); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+      display: grid; place-items: center;
+    }
+    .trim-handle-grip::after { content: '⋮'; font-size: 11px; font-weight: 900; color: var(--vivid-violet); line-height: 1; }
+
+    .time-controls-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .time-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .time-chip {
+      font-size: 0.72rem; font-weight: 800; padding: 4px 8px; border-radius: 8px;
+      background: #ffffff; border: 1px solid rgba(124, 58, 237, 0.22);
+      color: var(--text-dark); font-variant-numeric: tabular-nums;
+    }
+    .time-chip.keep { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.30); color: var(--emerald); }
+
+    .preview-play-btn {
+      background: rgba(37, 99, 235, 0.12); border: 1px solid rgba(37, 99, 235, 0.25);
+      color: var(--primary-blue); padding: 5px 12px; border-radius: 999px;
+      font-family: inherit; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      clip-path: inset(0 round 999px); -webkit-clip-path: inset(0 round 999px);
+      transition: background 0.16s ease, color 0.16s ease, opacity 0.12s ease;
+    }
+    .preview-play-btn:hover { background: var(--primary-blue); color: #ffffff; }
+    .preview-play-btn:active { opacity: 0.85; }
+
+    /* Middle Action Zone */
+    .middle-action-zone {
+      position: relative; z-index: 4; width: 100%; max-width: 580px;
+      margin-top: 50px; margin-bottom: 112px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .trim-btn-anchor { position: relative; display: inline-flex; align-items: center; justify-content: center; z-index: 4; flex-shrink: 0; }
+
+    .trim-btn {
+      position: relative; width: 214px; height: 48px;
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--vivid-violet) 52%, var(--neon-pink) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.96); color: #ffffff;
+      font-family: inherit; font-weight: 800; font-size: 0.92rem; padding: 0 18px;
+      border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px; white-space: nowrap; clip-path: inset(0 round 999px); -webkit-clip-path: inset(0 round 999px);
+      box-shadow: 0 8px 18px rgba(124, 58, 237, 0.32);
+      transition: background 0.15s ease, opacity 0.12s ease; z-index: 4;
+    }
+    .trim-btn:active:not(:disabled):not(.is-working) { opacity: 0.86; }
+    .trim-btn:disabled:not(.is-working) { opacity: 0.56; cursor: not-allowed; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08); }
+    .trim-btn.is-working { opacity: 1; cursor: wait; background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%); color: #f8fafc; }
+
+    .btn-nozzle {
+      position: absolute; width: 12px; height: 12px; border-radius: 50%;
+      background: #f3e8ff; border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.28); z-index: 6; pointer-events: none; transition: background 0.15s ease;
+    }
+    .btn-nozzle.top { top: -5px; left: 50%; transform: translateX(-50%); }
+    .btn-nozzle.bottom { bottom: -5px; left: 50%; transform: translateX(-50%); }
+    .btn-nozzle.right { right: -5px; top: 50%; transform: translateY(-50%); }
+    .trim-btn-anchor.is-armed .btn-nozzle { background: #ec4899; }
+
+    /* Right Side Binary 0 & 1 Trash Station */
+    .dustbin-station {
+      position: absolute; right: 16px; top: 48px;
+      display: flex; flex-direction: column; align-items: center; z-index: 4; pointer-events: none;
+    }
+    .pipe-drop-cuff {
+      width: 22px; height: 8px; border-radius: 3px 3px 6px 6px;
+      background: linear-gradient(180deg, #ffffff, #f9a8d4);
+      border: 1.5px solid #ffffff; box-shadow: 0 4px 12px rgba(236, 72, 153, 0.32);
+      margin-bottom: 20px; position: relative; z-index: 6;
+    }
+    .binary-layer {
+      position: absolute; top: 5px; left: 50%; width: 0; height: 0;
+      pointer-events: none; z-index: 4; opacity: 0; transition: opacity 0.12s ease;
+    }
+    .binary-layer.is-pouring { opacity: 1; }
+    .binary-bit {
+      position: absolute; top: 0; left: 0; width: 14px; margin-left: -7px;
+      text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px; font-weight: 900; line-height: 1;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.95);
+      will-change: transform, opacity;
+    }
+
+    .dustbin-unit {
+      position: relative; width: 48px; height: 54px; display: flex; flex-direction: column;
+      align-items: center; transform-origin: bottom center; z-index: 5; will-change: transform;
+    }
+    .dustbin-lid {
+      width: 50px; height: 9px; border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(135deg, #1e293b, #475569);
+      border: 1.5px solid #ffffff; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.20);
+      position: relative; transform-origin: calc(100% - 2px) bottom;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; z-index: 7;
+    }
+    .dustbin-lid::before {
+      content: ''; position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
+      width: 14px; height: 4px; border-radius: 4px 4px 0 0; background: #334155;
+    }
+    .dustbin-throat { width: 40px; height: 5px; margin-top: 1px; border-radius: 3px 3px 0 0; background: #0f172a; z-index: 2; }
+    .dustbin-can {
+      width: 42px; height: 40px; border-radius: 2px 2px 11px 11px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(226, 232, 240, 0.86));
+      border: 1.5px solid #ffffff; box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14), inset 0 1px 0 #ffffff;
+      display: flex; justify-content: center; align-items: center; gap: 5px; position: relative; z-index: 6;
+    }
+    .dustbin-can span { width: 3px; height: 22px; border-radius: 99px; background: rgba(71, 85, 105, 0.42); }
+    .dustbin-label {
+      margin-top: 5px; font-size: 0.65rem; font-weight: 800; color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.88); padding: 1.5px 8px; border-radius: 999px;
+      border: 1px solid #ffffff; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+    }
+    .dustbin-unit.is-open .dustbin-lid { transform: rotate(82deg) translate3d(2px, -2px, 0); }
+    .dustbin-unit.is-open .dustbin-can { border-color: var(--neon-pink); box-shadow: 0 10px 24px rgba(236, 72, 153, 0.28), inset 0 1px 0 #ffffff; }
+
+    /* Output Box — Strict Width Locking so Long Filenames Never Push Card Width */
+    .output-box {
+      min-height: 126px; display: flex; flex-direction: column; justify-content: center;
+      align-items: center; text-align: center; position: relative;
+      width: calc(100% - 110px); max-width: 520px; min-width: 0;
+    }
+    .output-box.has-result { align-items: stretch; text-align: left; }
+    .output-box.energy-received {
+      background: rgba(255, 255, 255, 0.96); border-color: var(--emerald-bright);
+      box-shadow: 0 20px 45px rgba(16, 185, 129, 0.16), inset 0 0 18px rgba(16, 185, 129, 0.08);
+    }
+    .top-output-port {
+      position: absolute; top: -5px; left: 50%; transform: translateX(-50%);
+      width: 12px; height: 12px; border-radius: 50%; background: #f3e8ff;
+      border: 2.5px solid #ffffff; box-shadow: 0 2px 6px rgba(124, 58, 237, 0.25); z-index: 4;
+    }
+    .output-box.energy-received .top-output-port { background: var(--emerald-bright); }
+
+    .output-placeholder {
+      color: var(--text-muted); font-size: 0.85rem; font-weight: 500;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .port-indicator {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 700;
+      color: var(--vivid-violet); background: rgba(124, 58, 237, 0.11);
+      border: 1px solid rgba(124, 58, 237, 0.22); padding: 4px 11px; border-radius: 999px;
+    }
+    .dot-pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--neon-pink); animation: pulseDot 1.4s infinite; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .result-wrapper {
+      display: none; flex-direction: column; gap: 12px;
+      width: 100%; max-width: 100%; min-width: 0; overflow: hidden;
+    }
+    .result-wrapper.active { display: flex; }
+
+    .audio-player-card {
+      width: 100%; max-width: 100%; min-width: 0;
+      background: rgba(248, 250, 252, 0.94); border: 1px solid #ffffff;
+      border-radius: 14px; padding: 8px 10px;
+    }
+    .audio-player-card audio { width: 100%; max-width: 100%; height: 36px; display: block; outline: none; }
+
+    .result-footer-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; width: 100%; max-width: 100%; min-width: 0;
+    }
+    .result-badge-group {
+      display: flex; flex-direction: column; gap: 4px;
+      flex: 1 1 0; width: 0; min-width: 140px; max-width: 100%; overflow: hidden;
+    }
+    .result-title {
+      display: block; width: 100%; max-width: 100%;
+      font-size: 0.84rem; font-weight: 800; color: var(--text-dark);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .pills-inline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .size-pill {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700;
+      background: rgba(16, 185, 129, 0.14); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+    .format-pill {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 800;
+      background: rgba(124, 58, 237, 0.12); color: var(--vivid-violet); border: 1px solid rgba(124, 58, 237, 0.24);
+    }
+
+    .download-btn {
+      flex-shrink: 0; max-width: 100%;
+      background: linear-gradient(135deg, #059669, #10b981); color: #ffffff;
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      clip-path: inset(0 round 999px); -webkit-clip-path: inset(0 round 999px);
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.28);
+      transition: opacity 0.12s ease;
+    }
+    .download-btn:active { opacity: 0.85; }
+
+    /* SEO & FAQ */
+    .seo-content-wrapper {
+      position: relative; z-index: 5; width: 100%; max-width: 860px; margin-top: 28px;
+      display: flex; flex-direction: column; gap: 18px; content-visibility: auto; contain-intrinsic-size: 460px;
+    }
+    .seo-card {
+      background: rgba(255, 255, 255, 0.74); border: 1.5px solid var(--glass-border);
+      border-radius: 24px; padding: 22px; box-shadow: 0 14px 36px rgba(30, 41, 59, 0.05);
+    }
+    .seo-card h1, .seo-card h2 { font-size: 1.12rem; font-weight: 800; color: var(--text-dark); margin-bottom: 9px; }
+    .seo-card p { font-size: 0.88rem; line-height: 1.65; color: var(--text-muted); }
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .feature-item { background: rgba(255, 255, 255, 0.86); border: 1px solid #ffffff; border-radius: 15px; padding: 14px; }
+    .feature-item h3 { font-size: 0.92rem; font-weight: 700; color: var(--vivid-violet); margin-bottom: 4px; }
+    .feature-item p { font-size: 0.82rem; line-height: 1.5; }
+
+    details.faq-item { border-bottom: 1px solid rgba(15, 23, 42, 0.08); padding: 12px 0; }
+    details.faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+    details.faq-item summary {
+      font-weight: 700; font-size: 0.92rem; color: var(--text-dark); cursor: pointer;
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: '+'; color: var(--vivid-violet); font-size: 1.2rem; font-weight: 800; }
+    details.faq-item[open] summary::after { content: '−'; }
+    details.faq-item p { margin-top: 7px; font-size: 0.85rem; color: var(--text-muted); }
+
+    footer { position: relative; z-index: 5; margin-top: 24px; text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+
+    @media (max-width: 640px) {
+      .studio-shell { padding: 14px 12px 24px; border-radius: 24px; }
+      .glass-card, .output-box { width: calc(100% - 20px); padding: 14px; }
+      .middle-action-zone { justify-content: flex-start; padding-left: 12px; margin-top: 44px; margin-bottom: 114px; }
+      .trim-btn { width: 188px; height: 44px; font-size: 0.82rem; padding: 0 12px; }
+      .dustbin-station { right: 8px; top: 44px; }
+      .dustbin-unit { width: 42px; height: 48px; }
+      .dustbin-lid { width: 44px; }
+      .dustbin-throat { width: 35px; }
+      .dustbin-can { width: 37px; height: 35px; }
+      .result-footer-bar { flex-direction: column; align-items: stretch; }
+      .result-badge-group { width: 100%; min-width: 0; flex: none; }
+      .download-btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="studio-shell">
+    <header>
+      <div class="brand-group">
+        <a href="../" class="brand" aria-label="Smart Tools Home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 64 64" fill="none">
+              <rect x="12" y="12" width="17" height="17" rx="4.5" fill="#ffffff"/>
+              <rect x="35" y="12" width="17" height="17" rx="4.5" fill="#ffffff" fill-opacity="0.85"/>
+              <rect x="12" y="35" width="17" height="17" rx="4.5" fill="#ffffff" fill-opacity="0.85"/>
+              <path d="M43.5 33L46 41L54 43.5L46 46L43.5 54L41 46L33 43.5L41 41L43.5 33Z" fill="#ffffff"/>
+            </svg>
+          </span>
+          <span>Audio Cutter</span>
+          <span class="brand-slash">//</span>
+        </a>
+        <span class="header-tagline">Trim audio visually with waveform graph in same format</span>
+      </div>
+    </header>
+
+    <main class="pipeline-stage" id="pipelineStage">
+      <svg id="pipeSvg" aria-hidden="true">
+        <g id="pipeInGroup"></g>
+        <g id="pipeOutGroup"></g>
+        <g id="pipeTrashGroup"></g>
+      </svg>
+
+      <div class="gpu-wave-layer" id="gpuWaveLayer" aria-hidden="true"></div>
+
+      <!-- TOP BOX -->
+      <section class="glass-card upload-box" id="uploadBox" aria-label="Upload Audio">
+        <input type="file" id="fileInput" accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/mp4,audio/x-m4a,audio/*" hidden />
+
+        <div id="uploadEmptyState">
+          <div class="upload-icon-wrap">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            </svg>
+          </div>
+          <div class="upload-title">Click or Drag &amp; Drop Audio File Here</div>
+          <div class="upload-sub">Supports MP3, WAV, OGG &amp; M4A — Visual waveform graph &amp; same format output</div>
+        </div>
+
+        <div class="uploaded-preview-row" id="uploadedPreviewRow">
+          <div class="audio-badge-icon" aria-hidden="true">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+            </svg>
+          </div>
+          <div class="file-meta">
+            <div class="file-name" id="inputFileName">track.mp3</div>
+            <div class="file-stats" id="inputFileStats">02:45 • 3.8 MB (MP3)</div>
+          </div>
+          <button type="button" class="change-btn" id="changeAudioBtn">Change</button>
+        </div>
+
+        <div class="waveform-editor-panel" id="waveformEditorPanel">
+          <div class="wave-stage" id="waveStage">
+            <canvas id="waveCanvas"></canvas>
+            <div class="cut-shade left" id="cutShadeLeft"></div>
+            <div class="cut-shade right" id="cutShadeRight"></div>
+            <div class="keep-region-box" id="keepRegionBox"></div>
+            <div class="playhead-line" id="playheadLine"></div>
+            <div class="laser-slice" id="laserLeft"></div>
+            <div class="laser-slice" id="laserRight"></div>
+
+            <div class="trim-handle start" id="handleStart" style="left: 0%;">
+              <div class="trim-handle-bar"><div class="trim-handle-grip"></div></div>
+            </div>
+            <div class="trim-handle end" id="handleEnd" style="left: 100%;">
+              <div class="trim-handle-bar"><div class="trim-handle-grip"></div></div>
+            </div>
+          </div>
+
+          <div class="time-controls-row">
+            <div class="time-badges">
+              <span class="time-chip" id="startTimeBadge">Start: 00:00.0</span>
+              <span class="time-chip" id="endTimeBadge">End: 00:00.0</span>
+              <span class="time-chip keep" id="durationTimeBadge">Keep: 00:00.0</span>
+            </div>
+
+            <button type="button" class="preview-play-btn" id="previewPlayBtn">
+              <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <span id="previewPlayLabel">Play Selection</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MIDDLE ZONE -->
+      <div class="middle-action-zone">
+        <div class="trim-btn-anchor" id="trimBtnAnchor">
+          <span class="btn-nozzle top" id="nozzleTop" aria-hidden="true"></span>
+          <span class="btn-nozzle bottom" id="nozzleBottom" aria-hidden="true"></span>
+          <span class="btn-nozzle right" id="nozzleRight" aria-hidden="true"></span>
+
+          <button type="button" class="trim-btn" id="trimBtn" disabled>
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" />
+            </svg>
+            <span id="trimBtnLabel">Trim Audio</span>
+          </button>
+        </div>
+
+        <!-- Right Side Binary 0 & 1 Trash Station -->
+        <div class="dustbin-station" id="dustbinStation" aria-hidden="true">
+          <div class="pipe-drop-cuff" id="pipeDropCuff"></div>
+          <div class="binary-layer" id="binaryLayer"></div>
+          <div class="dustbin-unit" id="dustbinUnit">
+            <div class="dustbin-lid"></div>
+            <div class="dustbin-throat"></div>
+            <div class="dustbin-can">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+          <span class="dustbin-label">Trimmed</span>
+        </div>
+      </div>
+
+      <!-- BOTTOM BOX -->
+      <section class="glass-card output-box" id="outputBox" aria-live="polite">
+        <span class="top-output-port" id="topOutputPort" aria-hidden="true"></span>
+
+        <div class="output-placeholder" id="outputPlaceholder">
+          <div class="port-indicator">
+            <span class="dot-pulse"></span>
+            <span id="statusBadgeText">Audio Cutter Ready</span>
+          </div>
+          <span id="statusSubText">Upload an audio file, drag graph handles, and click Trim Audio</span>
+        </div>
+
+        <div class="result-wrapper" id="resultWrapper">
+          <div class="audio-player-card">
+            <audio id="outputAudioPlayer" controls preload="metadata"></audio>
+          </div>
+
+          <div class="result-footer-bar">
+            <div class="result-badge-group">
+              <div class="result-title" id="outputFileName">track-trimmed.mp3</div>
+              <div class="pills-inline">
+                <span class="size-pill" id="outputStatsBadge">01:12 • 1.45 MB</span>
+                <span class="format-pill" id="outputFormatBadge">MP3</span>
+              </div>
+            </div>
+            <a href="#" download="trimmed.mp3" class="download-btn" id="downloadOutputBtn">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              <span id="downloadBtnLabel">Download Audio</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- On-Page SEO Content & FAQ -->
+  <section class="seo-content-wrapper" aria-label="Audio Cutter Features and FAQ">
+    <article class="seo-card">
+      <h1>Free Visual Audio Cutter &amp; Trimmer — Keep Original Format</h1>
+      <p>
+        Want to cut an intro, remove silence, or make a custom ringtone from any song or voice recording? Smart Tools displays a high-precision <strong>audio waveform graph</strong> so you can drag the start and end handles visually, preview your selection, and export in the exact same format (MP3, WAV, OGG, or M4A).
+      </p>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <h3>Interactive Waveform Graph</h3>
+          <p>See every beat and pause clearly on the live audio graph and drag handles to cut with millisecond accuracy.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Same Format Preserved</h3>
+          <p>Upload MP3 and download MP3; WAV, OGG, and M4A files also keep their exact original extension and format.</p>
+        </div>
+        <div class="feature-item">
+          <h3>100% Private Browser Processing</h3>
+          <p>Your audio files are trimmed directly inside your device memory with zero server uploads.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="seo-card">
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <details class="faq-item" open>
+        <summary>Which audio formats can I cut?</summary>
+        <p>You can trim MP3, WAV, OGG, M4A, AAC, and WebM audio files. The output file is automatically saved in the exact same format you uploaded.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I preview the selected clip before cutting?</summary>
+        <p>Yes. Click Play Selection beneath the waveform graph to listen to the exact highlighted section before clicking Trim Audio.</p>
+      </details>
+    </article>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Smart Tools // — Fast, Private &amp; Free Browser Utilities.</p>
+  </footer>
+
+  <script>
+    const canonicalEl = document.getElementById('canonicalLink');
+    if (canonicalEl && window.location.protocol.startsWith('http')) {
+      canonicalEl.href = window.location.origin + window.location.pathname;
+    }
+
+    const stage = document.getElementById('pipelineStage');
+    const uploadBox = document.getElementById('uploadBox');
+    const trimBtn = document.getElementById('trimBtn');
+    const trimBtnAnchor = document.getElementById('trimBtnAnchor');
+    const nozzleTop = document.getElementById('nozzleTop');
+    const nozzleBottom = document.getElementById('nozzleBottom');
+    const nozzleRight = document.getElementById('nozzleRight');
+    const pipeDropCuff = document.getElementById('pipeDropCuff');
+    const outputBox = document.getElementById('outputBox');
+    const topOutputPort = document.getElementById('topOutputPort');
+
+    const pipeInGroup = document.getElementById('pipeInGroup');
+    const pipeOutGroup = document.getElementById('pipeOutGroup');
+    const pipeTrashGroup = document.getElementById('pipeTrashGroup');
+    const gpuWaveLayer = document.getElementById('gpuWaveLayer');
+
+    let activeAnimations = [];
+
+    function getElCenter(el, stageRect) {
+      const r = el.getBoundingClientRect();
+      return {
+        x: (r.left - stageRect.left) + r.width * 0.5,
+        y: (r.top - stageRect.top) + r.height * 0.5
+      };
+    }
+
+    function drawPipes() {
+      const stageRect = stage.getBoundingClientRect();
+      const upRect = uploadBox.getBoundingClientRect();
+      const nTop = getElCenter(nozzleTop, stageRect);
+      const nBottom = getElCenter(nozzleBottom, stageRect);
+      const nRight = getElCenter(nozzleRight, stageRect);
+      const nOut = getElCenter(topOutputPort, stageRect);
+      const cuffRect = pipeDropCuff.getBoundingClientRect();
+
+      pipeInGroup.innerHTML = '';
+      pipeOutGroup.innerHTML = '';
+      pipeTrashGroup.innerHTML = '';
+
+      const isArmed = !trimBtn.disabled || trimBtn.classList.contains('is-working');
+      trimBtnAnchor.classList.toggle('is-armed', isArmed);
+
+      const upBottomY = upRect.bottom - stageRect.top;
+      const upCenterX = (upRect.left - stageRect.left) + upRect.width * 0.5;
+      const midInY = upBottomY + (nTop.y - upBottomY) * 0.5;
+
+      const pipeInD = `M ${upCenterX} ${upBottomY} C ${upCenterX} ${midInY}, ${nTop.x} ${midInY}, ${nTop.x} ${nTop.y}`;
+      const pathInEl = createStaticPipeLayers(pipeInGroup, pipeInD, 'pipe-in', isArmed);
+
+      const midOutY = nBottom.y + (nOut.y - nBottom.y) * 0.5;
+      const pipeOutD = `M ${nBottom.x} ${nBottom.y} C ${nBottom.x} ${midOutY}, ${nOut.x} ${midOutY}, ${nOut.x} ${nOut.y}`;
+      const pathOutEl = createStaticPipeLayers(pipeOutGroup, pipeOutD, 'pipe-out', isArmed);
+
+      const cuffCenterX = (cuffRect.left - stageRect.left) + cuffRect.width * 0.5;
+      const cuffTopY = (cuffRect.top - stageRect.top) + 2;
+      const verticalDrop = Math.max(12, cuffTopY - nRight.y);
+      const r = Math.min(12, verticalDrop * 0.65);
+
+      const pipeTrashD = `
+        M ${nRight.x} ${nRight.y}
+        L ${cuffCenterX - r} ${nRight.y}
+        Q ${cuffCenterX} ${nRight.y} ${cuffCenterX} ${nRight.y + r}
+        L ${cuffCenterX} ${cuffTopY}
+      `;
+      const pathTrashEl = createStaticPipeLayers(pipeTrashGroup, pipeTrashD, 'pipe-trash', isArmed);
+
+      buildGpuWaveCapsules([
+        { pathEl: pathInEl, count: 4, duration: 640 },
+        { pathEl: pathOutEl, count: 4, duration: 640 },
+        { pathEl: pathTrashEl, count: 5, duration: 700 }
+      ]);
+    }
+
+    function createStaticPipeLayers(container, pathData, idPrefix, isArmed) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const shadow = document.createElementNS(ns, 'path');
+      shadow.setAttribute('d', pathData);
+      shadow.setAttribute('class', 'pipe-tube-shadow');
+
+      const glass = document.createElementNS(ns, 'path');
+      glass.setAttribute('d', pathData);
+      glass.setAttribute('class', 'pipe-tube-glass');
+
+      const core = document.createElementNS(ns, 'path');
+      core.setAttribute('d', pathData);
+      core.setAttribute('id', `${idPrefix}-core`);
+      core.setAttribute('class', `pipe-tube-core ${isArmed ? 'is-armed' : ''}`);
+
+      container.append(shadow, glass, core);
+      return core;
+    }
+
+    function buildGpuWaveCapsules(specs) {
+      const wasFlowing = gpuWaveLayer.classList.contains('is-flowing');
+      activeAnimations.forEach(anim => anim.cancel());
+      activeAnimations = [];
+      gpuWaveLayer.innerHTML = '';
+
+      const frag = document.createDocumentFragment();
+      specs.forEach(({ pathEl, count, duration }) => {
+        const totalLen = pathEl.getTotalLength();
+        if (totalLen <= 0) return;
+
+        const steps = 28;
+        const keyframes = [];
+        for (let s = 0; s <= steps; s++) {
+          const dist = (s / steps) * totalLen;
+          const pt = pathEl.getPointAtLength(dist);
+          const p1 = pathEl.getPointAtLength(Math.max(0, dist - 1.5));
+          const p2 = pathEl.getPointAtLength(Math.min(totalLen, dist + 1.5));
+          const deg = Math.atan2(p2.y - p1.y, p2.x - p1.x) * (180 / Math.PI);
+
+          let op = 1;
+          if (s <= 2) op = s / 2;
+          else if (s >= steps - 2) op = (steps - s) / 2;
+
+          keyframes.push({
+            transform: `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) rotate(${deg.toFixed(1)}deg)`,
+            opacity: op
+          });
+        }
+
+        for (let i = 0; i < count; i++) {
+          const cap = document.createElement('div');
+          cap.className = 'gpu-wave-capsule';
+          frag.appendChild(cap);
+
+          const anim = cap.animate(keyframes, {
+            duration, iterations: Infinity, delay: -(duration / count) * i, easing: 'linear'
+          });
+          if (!wasFlowing) anim.pause();
+          activeAnimations.push(anim);
+        }
+      });
+
+      gpuWaveLayer.appendChild(frag);
+    }
+
+    function setWaveFlow(active) {
+      gpuWaveLayer.classList.toggle('is-flowing', active);
+      activeAnimations.forEach(anim => {
+        if (active) anim.play();
+        else anim.pause();
+      });
+    }
+
+    /* Binary 0 & 1 Pouring Stream into Right Dustbin */
+    const binaryLayer = document.getElementById('binaryLayer');
+    const dustbinUnit = document.getElementById('dustbinUnit');
+    let binaryAnims = [];
+    let dustbinWobbleAnim = null;
+
+    function initBinaryPourStream() {
+      binaryLayer.innerHTML = '';
+      binaryAnims = [];
+
+      const bits = ['0', '1', '0', '1', '1', '0', '0', '1', '1', '0'];
+      const colors = ['#ec4899', '#7c3aed', '#06b6d4', '#2563eb', '#db2777'];
+      const duration = 500;
+      const frag = document.createDocumentFragment();
+
+      bits.forEach((digit, i) => {
+        const el = document.createElement('div');
+        el.className = 'binary-bit';
+        el.textContent = digit;
+        el.style.color = colors[i % colors.length];
+
+        const dir = i % 2 === 0 ? 1 : -1;
+        const offsetX = ((i % 5) - 2) * 2.2;
+
+        const keyframes = [
+          { opacity: 0, transform: `translate3d(${offsetX}px, 0px, 0) scale(0.75)` },
+          { opacity: 1, offset: 0.16, transform: `translate3d(${offsetX + dir * 2}px, 9px, 0) scale(1.05)` },
+          { opacity: 1, offset: 0.80, transform: `translate3d(${offsetX + dir * 1}px, 36px, 0) scale(0.95)` },
+          { opacity: 0, transform: `translate3d(${offsetX}px, 48px, 0) scale(0.65)` }
+        ];
+
+        frag.appendChild(el);
+        const anim = el.animate(keyframes, {
+          duration, iterations: Infinity, delay: -(duration / bits.length) * i, easing: 'ease-in'
+        });
+        anim.pause();
+        binaryAnims.push(anim);
+      });
+
+      binaryLayer.appendChild(frag);
+
+      dustbinWobbleAnim = dustbinUnit.animate(
+        [
+          { transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1, 1)' },
+          { transform: 'translate3d(0, 2.5px, 0) rotate(6deg) scale(1.05, 0.94)' },
+          { transform: 'translate3d(0, -1px, 0) rotate(-5deg) scale(0.97, 1.03)' },
+          { transform: 'translate3d(0, 1.5px, 0) rotate(3deg) scale(1.02, 0.98)' },
+          { transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1, 1)' }
+        ],
+        { duration: 250, iterations: Infinity, easing: 'ease-in-out' }
+      );
+      dustbinWobbleAnim.pause();
+    }
+
+    function startBinaryPourAnimation() {
+      dustbinUnit.classList.add('is-open');
+      binaryLayer.classList.add('is-pouring');
+      binaryAnims.forEach(a => a.play());
+      if (dustbinWobbleAnim) dustbinWobbleAnim.play();
+    }
+
+    function stopBinaryPourAnimation() {
+      binaryLayer.classList.remove('is-pouring');
+      binaryAnims.forEach(a => a.pause());
+      if (dustbinWobbleAnim) {
+        dustbinWobbleAnim.pause();
+        dustbinWobbleAnim.currentTime = 0;
+      }
+      dustbinUnit.classList.remove('is-open');
+    }
+
+    initBinaryPourStream();
+    window.addEventListener('DOMContentLoaded', drawPipes);
+    window.addEventListener('load', drawPipes);
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        drawPipes();
+        if (waveformPeaks.length) renderWaveformCanvas();
+      }, 70);
+    });
+
+    /* Waveform & Smooth 120fps Drag Handles */
+    const fileInput = document.getElementById('fileInput');
+    const uploadEmptyState = document.getElementById('uploadEmptyState');
+    const uploadedPreviewRow = document.getElementById('uploadedPreviewRow');
+    const inputFileName = document.getElementById('inputFileName');
+    const inputFileStats = document.getElementById('inputFileStats');
+    const changeAudioBtn = document.getElementById('changeAudioBtn');
+
+    const waveformEditorPanel = document.getElementById('waveformEditorPanel');
+    const waveStage = document.getElementById('waveStage');
+    const waveCanvas = document.getElementById('waveCanvas');
+    const cutShadeLeft = document.getElementById('cutShadeLeft');
+    const cutShadeRight = document.getElementById('cutShadeRight');
+    const keepRegionBox = document.getElementById('keepRegionBox');
+    const playheadLine = document.getElementById('playheadLine');
+    const laserLeft = document.getElementById('laserLeft');
+    const laserRight = document.getElementById('laserRight');
+    const handleStart = document.getElementById('handleStart');
+    const handleEnd = document.getElementById('handleEnd');
+
+    const startTimeBadge = document.getElementById('startTimeBadge');
+    const endTimeBadge = document.getElementById('endTimeBadge');
+    const durationTimeBadge = document.getElementById('durationTimeBadge');
+    const previewPlayBtn = document.getElementById('previewPlayBtn');
+    const previewPlayLabel = document.getElementById('previewPlayLabel');
+
+    const outputPlaceholder = document.getElementById('outputPlaceholder');
+    const statusBadgeText = document.getElementById('statusBadgeText');
+    const statusSubText = document.getElementById('statusSubText');
+    const resultWrapper = document.getElementById('resultWrapper');
+    const outputAudioPlayer = document.getElementById('outputAudioPlayer');
+    const outputFileName = document.getElementById('outputFileName');
+    const outputStatsBadge = document.getElementById('outputStatsBadge');
+    const outputFormatBadge = document.getElementById('outputFormatBadge');
+    const downloadOutputBtn = document.getElementById('downloadOutputBtn');
+    const downloadBtnLabel = document.getElementById('downloadBtnLabel');
+
+    let currentAudio = null;
+    let decodedAudioBuffer = null;
+    let waveformPeaks = [];
+    let startRatio = 0.0;
+    let endRatio = 1.0;
+    let activeDragHandle = null;
+    let dragRafPending = false;
+    let latestClientX = 0;
+    let currentResultUrl = null;
+
+    let previewCtx = null;
+    let previewSource = null;
+    let previewRaf = null;
+    let isPreviewPlaying = false;
+
+    uploadBox.addEventListener('click', (e) => {
+      if (!currentAudio && !e.target.closest('.waveform-editor-panel')) fileInput.click();
+    });
+    changeAudioBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      stopPreviewPlayback();
+      fileInput.click();
+    });
+
+    uploadBox.addEventListener('dragover', (e) => { e.preventDefault(); uploadBox.classList.add('drag-over'); });
+    uploadBox.addEventListener('dragleave', () => uploadBox.classList.remove('drag-over'));
+    uploadBox.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadBox.classList.remove('drag-over');
+      if (e.dataTransfer.files.length) handleSelectedAudio(e.dataTransfer.files[0]);
+    });
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length) {
+        handleSelectedAudio(fileInput.files[0]);
+        fileInput.value = '';
+      }
+    });
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function formatTimeSec(sec) {
+      const s = Math.max(0, sec);
+      const mins = Math.floor(s / 60);
+      const rem = s - mins * 60;
+      const whole = Math.floor(rem);
+      const tenths = Math.floor((rem - whole) * 10);
+      return `${String(mins).padStart(2, '0')}:${String(whole).padStart(2, '0')}.${tenths}`;
+    }
+
+    function detectAudioFormat(file) {
+      const name = file.name.toLowerCase();
+      if (name.endsWith('.wav') || file.type.includes('wav')) return { label: 'WAV', ext: 'wav', mime: 'audio/wav' };
+      if (name.endsWith('.ogg') || file.type.includes('ogg')) return { label: 'OGG', ext: 'ogg', mime: 'audio/ogg' };
+      if (name.endsWith('.m4a') || name.endsWith('.mp4') || file.type.includes('mp4') || file.type.includes('m4a')) {
+        return { label: 'M4A', ext: 'm4a', mime: 'audio/mp4' };
+      }
+      return { label: 'MP3', ext: 'mp3', mime: 'audio/mpeg' };
+    }
+
+    async function handleSelectedAudio(file) {
+      if (!file) return;
+      stopPreviewPlayback();
+
+      const arrayBuf = await file.arrayBuffer();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const tempCtx = new AudioCtx();
+      try {
+        decodedAudioBuffer = await tempCtx.decodeAudioData(arrayBuf.slice(0));
+      } catch (err) {
+        tempCtx.close();
+        return;
+      }
+      tempCtx.close();
+
+      const fmt = detectAudioFormat(file);
+      currentAudio = {
+        file,
+        name: file.name,
+        baseName: file.name.replace(/\.[^/.]+$/, ''),
+        size: file.size,
+        duration: decodedAudioBuffer.duration,
+        fmt
+      };
+
+      const rawChannel = decodedAudioBuffer.getChannelData(0);
+      const barCount = 100;
+      const blockSize = Math.max(1, Math.floor(rawChannel.length / barCount));
+      const stride = Math.max(4, Math.floor(blockSize / 64));
+      waveformPeaks = [];
+      let maxPeak = 0.01;
+      for (let i = 0; i < barCount; i++) {
+        let sum = 0;
+        const startIdx = i * blockSize;
+        for (let j = 0; j < blockSize && startIdx + j < rawChannel.length; j += stride) {
+          const v = Math.abs(rawChannel[startIdx + j]);
+          if (v > sum) sum = v;
+        }
+        if (sum > maxPeak) maxPeak = sum;
+        waveformPeaks.push(sum);
+      }
+      waveformPeaks = waveformPeaks.map(p => Math.max(0.08, p / maxPeak));
+
+      startRatio = 0.0;
+      endRatio = 1.0;
+
+      uploadBox.classList.add('has-file');
+      uploadEmptyState.style.display = 'none';
+      uploadedPreviewRow.classList.add('active');
+      waveformEditorPanel.classList.add('active');
+
+      inputFileName.textContent = file.name;
+      inputFileStats.textContent = `${formatTimeSec(decodedAudioBuffer.duration)} • ${formatBytes(file.size)} (${fmt.label})`;
+
+      updateTrimUI();
+      renderWaveformCanvas();
+      trimBtn.disabled = false;
+      drawPipes();
+    }
+
+    function renderWaveformCanvas() {
+      const rect = waveStage.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      waveCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+      waveCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+      const ctx = waveCanvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const count = waveformPeaks.length;
+      if (!count) return;
+
+      const step = w / count;
+      const barW = Math.max(2, step * 0.62);
+      const grad = ctx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, '#06b6d4');
+      grad.addColorStop(0.5, '#3b82f6');
+      grad.addColorStop(1, '#ec4899');
+      ctx.fillStyle = grad;
+
+      for (let i = 0; i < count; i++) {
+        const barH = Math.max(6, waveformPeaks[i] * (h * 0.76));
+        const x = i * step + (step - barW) * 0.5;
+        const y = (h - barH) * 0.5;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x, y, barW, barH, 3);
+        else ctx.rect(x, y, barW, barH);
+        ctx.fill();
+      }
+    }
+
+    function updateTrimUI() {
+      if (!currentAudio) return;
+      const leftPct = (startRatio * 100).toFixed(2);
+      const rightPct = ((1 - endRatio) * 100).toFixed(2);
+      const widthPct = ((endRatio - startRatio) * 100).toFixed(2);
+
+      handleStart.style.left = `${leftPct}%`;
+      handleEnd.style.left = `${(endRatio * 100).toFixed(2)}%`;
+      cutShadeLeft.style.width = `${leftPct}%`;
+      cutShadeRight.style.width = `${rightPct}%`;
+      keepRegionBox.style.left = `${leftPct}%`;
+      keepRegionBox.style.width = `${widthPct}%`;
+
+      const startSec = startRatio * currentAudio.duration;
+      const endSec = endRatio * currentAudio.duration;
+      const keepSec = Math.max(0.1, endSec - startSec);
+
+      startTimeBadge.textContent = `Start: ${formatTimeSec(startSec)}`;
+      endTimeBadge.textContent = `End: ${formatTimeSec(endSec)}`;
+      durationTimeBadge.textContent = `Keep: ${formatTimeSec(keepSec)}`;
+    }
+
+    function applyDragAtX(clientX) {
+      if (!activeDragHandle || !currentAudio) return;
+      const rect = waveStage.getBoundingClientRect();
+      let ratio = (clientX - rect.left) / rect.width;
+      ratio = Math.max(0, Math.min(1, ratio));
+
+      const minGap = Math.min(0.05, 0.25 / Math.max(1, currentAudio.duration));
+      if (activeDragHandle === 'start') startRatio = Math.min(ratio, endRatio - minGap);
+      else endRatio = Math.max(ratio, startRatio + minGap);
+      updateTrimUI();
+    }
+
+    handleStart.addEventListener('pointerdown', (e) => {
+      e.stopPropagation(); stopPreviewPlayback(); activeDragHandle = 'start'; handleStart.setPointerCapture(e.pointerId);
+    });
+    handleEnd.addEventListener('pointerdown', (e) => {
+      e.stopPropagation(); stopPreviewPlayback(); activeDragHandle = 'end'; handleEnd.setPointerCapture(e.pointerId);
+    });
+    waveStage.addEventListener('pointerdown', (e) => {
+      if (!currentAudio || e.target.closest('.trim-handle')) return;
+      stopPreviewPlayback();
+      const rect = waveStage.getBoundingClientRect();
+      const clickRatio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      activeDragHandle = Math.abs(clickRatio - startRatio) < Math.abs(clickRatio - endRatio) ? 'start' : 'end';
+      applyDragAtX(e.clientX);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!activeDragHandle) return;
+      latestClientX = e.clientX;
+      if (!dragRafPending) {
+        dragRafPending = true;
+        requestAnimationFrame(() => {
+          dragRafPending = false;
+          applyDragAtX(latestClientX);
+        });
+      }
+    });
+    window.addEventListener('pointerup', () => { activeDragHandle = null; });
+
+    function stopPreviewPlayback() {
+      isPreviewPlaying = false;
+      previewPlayLabel.textContent = 'Play Selection';
+      playheadLine.classList.remove('active');
+      if (previewRaf) cancelAnimationFrame(previewRaf);
+      if (previewSource) { try { previewSource.stop(); } catch (_) {} previewSource = null; }
+      if (previewCtx) { try { previewCtx.close(); } catch (_) {} previewCtx = null; }
+    }
+
+    previewPlayBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!decodedAudioBuffer) return;
+      if (isPreviewPlaying) { stopPreviewPlayback(); return; }
+
+      const startSec = startRatio * decodedAudioBuffer.duration;
+      const endSec = endRatio * decodedAudioBuffer.duration;
+      const durSec = Math.max(0.1, endSec - startSec);
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      previewCtx = new AudioCtx();
+      previewSource = previewCtx.createBufferSource();
+      previewSource.buffer = decodedAudioBuffer;
+      previewSource.connect(previewCtx.destination);
+
+      const startedAt = previewCtx.currentTime;
+      isPreviewPlaying = true;
+      previewPlayLabel.textContent = 'Stop Preview';
+      playheadLine.classList.add('active');
+
+      previewSource.onended = () => { if (isPreviewPlaying) stopPreviewPlayback(); };
+      previewSource.start(0, startSec, durSec);
+
+      function tickPlayhead() {
+        if (!isPreviewPlaying || !previewCtx) return;
+        const elapsed = previewCtx.currentTime - startedAt;
+        const curRatio = Math.min(endRatio, startRatio + (elapsed / decodedAudioBuffer.duration));
+        playheadLine.style.left = `${(curRatio * 100).toFixed(2)}%`;
+        if (elapsed < durSec) previewRaf = requestAnimationFrame(tickPlayhead);
+      }
+      previewRaf = requestAnimationFrame(tickPlayhead);
+    });
+
+    /* Non-Blocking Audio Slicing & Encoding */
+    function sliceAudioBuffer(buffer, startSec, endSec) {
+      const rate = buffer.sampleRate;
+      const startOffset = Math.max(0, Math.floor(startSec * rate));
+      const endOffset = Math.min(buffer.length, Math.floor(endSec * rate));
+      const frameCount = Math.max(1, endOffset - startOffset);
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      const sliced = ctx.createBuffer(buffer.numberOfChannels, frameCount, rate);
+      for (let ch = 0; ch < buffer.numberOfChannels; ch++) {
+        const src = buffer.getChannelData(ch);
+        const dst = sliced.getChannelData(ch);
+        dst.set(src.subarray(startOffset, endOffset));
+      }
+      ctx.close();
+      return sliced;
+    }
+
+    function encodeWavBlob(audioBuffer) {
+      const numChannels = audioBuffer.numberOfChannels;
+      const sampleRate = audioBuffer.sampleRate;
+      const samples = audioBuffer.length;
+      const dataSize = samples * numChannels * 2;
+      const buf = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buf);
+
+      const writeStr = (off, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+      };
+
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + dataSize, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * numChannels * 2, true);
+      view.setUint16(32, numChannels * 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, dataSize, true);
+
+      let offset = 44;
+      for (let i = 0; i < samples; i++) {
+        for (let ch = 0; ch < numChannels; ch++) {
+          const s = Math.max(-1, Math.min(1, audioBuffer.getChannelData(ch)[i]));
+          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          offset += 2;
+        }
+      }
+      return new Blob([buf], { type: 'audio/wav' });
+    }
+
+    async function encodeMp3BlobAsync(audioBuffer) {
+      try {
+        const lame = window.lamejs;
+        if (!lame || !lame.Mp3Encoder) return encodeWavBlob(audioBuffer);
+
+        const channels = Math.min(2, audioBuffer.numberOfChannels);
+        const rate = audioBuffer.sampleRate;
+        const encoder = new lame.Mp3Encoder(channels, rate, 192);
+        const mp3Data = [];
+
+        const floatTo16 = (f32) => {
+          const out = new Int16Array(f32.length);
+          for (let i = 0; i < f32.length; i++) {
+            const s = Math.max(-1, Math.min(1, f32[i]));
+            out[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+          }
+          return out;
+        };
+
+        const left = floatTo16(audioBuffer.getChannelData(0));
+        const right = channels > 1 ? floatTo16(audioBuffer.getChannelData(1)) : left;
+        const blockSize = 1152;
+        const blocksPerYield = 40;
+
+        for (let i = 0, step = 0; i < left.length; i += blockSize, step++) {
+          const lChunk = left.subarray(i, i + blockSize);
+          const rChunk = right.subarray(i, i + blockSize);
+          const buf = channels > 1 ? encoder.encodeBuffer(lChunk, rChunk) : encoder.encodeBuffer(lChunk);
+          if (buf.length > 0) mp3Data.push(buf);
+
+          if (step % blocksPerYield === 0 && i > 0) {
+            await new Promise(r => setTimeout(r, 0));
+          }
+        }
+        const endBuf = encoder.flush();
+        if (endBuf.length > 0) mp3Data.push(endBuf);
+
+        return new Blob(mp3Data, { type: 'audio/mpeg' });
+      } catch (_) {
+        return encodeWavBlob(audioBuffer);
+      }
+    }
+
+    async function encodeMediaRecorderBlob(audioBuffer, preferredMime) {
+      try {
+        if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported(preferredMime)) {
+          return encodeWavBlob(audioBuffer);
+        }
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const dest = ctx.createMediaStreamDestination();
+        const src = ctx.createBufferSource();
+        src.buffer = audioBuffer;
+        src.connect(dest);
+
+        const chunks = [];
+        const recorder = new MediaRecorder(dest.stream, { mimeType: preferredMime });
+        recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+        const done = new Promise(resolve => {
+          recorder.onstop = () => resolve(new Blob(chunks, { type: preferredMime }));
+        });
+
+        recorder.start();
+        src.start(0);
+        src.onended = () => { if (recorder.state !== 'inactive') recorder.stop(); };
+
+        const blob = await done;
+        ctx.close();
+        return blob;
+      } catch (_) {
+        return encodeWavBlob(audioBuffer);
+      }
+    }
+
+    trimBtn.addEventListener('click', async () => {
+      if (!currentAudio || !decodedAudioBuffer || trimBtn.classList.contains('is-working')) return;
+
+      stopPreviewPlayback();
+      trimBtn.disabled = true;
+      trimBtn.classList.add('is-working');
+
+      laserLeft.style.left = `${(startRatio * 100).toFixed(2)}%`;
+      laserRight.style.left = `${(endRatio * 100).toFixed(2)}%`;
+      laserLeft.classList.remove('slicing');
+      laserRight.classList.remove('slicing');
+      void laserLeft.offsetWidth;
+      laserLeft.classList.add('slicing');
+      laserRight.classList.add('slicing');
+
+      statusBadgeText.textContent = 'Trimming Audio...';
+      statusSubText.textContent = `Cutting selected clip in ${currentAudio.fmt.label} format`;
+      resultWrapper.classList.remove('active');
+      outputBox.classList.remove('has-result', 'energy-received');
+      outputPlaceholder.style.display = 'flex';
+
+      setWaveFlow(true);
+      startBinaryPourAnimation();
+
+      await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+
+      try {
+        const minVisualTime = new Promise(res => setTimeout(res, 650));
+        const startSec = startRatio * currentAudio.duration;
+        const endSec = endRatio * currentAudio.duration;
+        const slicedBuffer = sliceAudioBuffer(decodedAudioBuffer, startSec, endSec);
+
+        let outBlob;
+        const fmt = currentAudio.fmt;
+        if (fmt.ext === 'wav') outBlob = encodeWavBlob(slicedBuffer);
+        else if (fmt.ext === 'ogg') outBlob = await encodeMediaRecorderBlob(slicedBuffer, 'audio/ogg;codecs=opus');
+        else if (fmt.ext === 'm4a') outBlob = await encodeMediaRecorderBlob(slicedBuffer, 'audio/mp4');
+        else outBlob = await encodeMp3BlobAsync(slicedBuffer);
+
+        await minVisualTime;
+
+        if (outBlob) {
+          if (currentResultUrl) URL.revokeObjectURL(currentResultUrl);
+          currentResultUrl = URL.createObjectURL(outBlob);
+
+          const outName = `${currentAudio.baseName}-trimmed.${fmt.ext}`;
+          outputAudioPlayer.src = currentResultUrl;
+          outputFileName.textContent = outName;
+          outputStatsBadge.textContent = `${formatTimeSec(slicedBuffer.duration)} • ${formatBytes(outBlob.size)}`;
+          outputFormatBadge.textContent = fmt.label;
+
+          downloadOutputBtn.href = currentResultUrl;
+          downloadOutputBtn.download = outName;
+          downloadBtnLabel.textContent = `Download ${fmt.label}`;
+
+          outputPlaceholder.style.display = 'none';
+          outputBox.classList.add('has-result', 'energy-received');
+          resultWrapper.classList.add('active');
+        }
+      } catch (err) {
+        statusBadgeText.textContent = 'Try Again';
+        statusSubText.textContent = 'Please adjust trim handles and click Trim Audio.';
+      } finally {
+        stopBinaryPourAnimation();
+        setWaveFlow(false);
+        trimBtn.classList.remove('is-working');
+        trimBtn.disabled = false;
+        drawPipes();
+      }
+    });
+  </script>
+</body>
+</html>

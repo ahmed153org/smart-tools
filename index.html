@@ -173,18 +173,23 @@
       outline: none !important;
     }
 
-    .tool-card, .tool-card *, header, .hero-section {
-      -webkit-touch-callout: none !important;
-      -webkit-user-select: none !important;
-      user-select: none !important;
+    header, .hero-section {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
-    .tool-card h2, .tool-card p, .tool-card span, .header-tagline {
-      pointer-events: none !important;
-    }
-    a, button, .tool-card {
+    .tool-card {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
       touch-action: manipulation;
-      pointer-events: auto;
+      cursor: pointer;
+      position: relative;
+      z-index: 5;
+    }
+    .tool-card * {
+      pointer-events: none;
     }
 
     html, body {
@@ -353,7 +358,6 @@
        COMPACT CRYSTAL GLASS TOOL CARDS WITH RUNNING NEON BORDER
        ============================================================ */
     .tool-card {
-      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -361,7 +365,6 @@
       text-align: center;
       text-decoration: none;
       color: inherit;
-      cursor: pointer;
       border-radius: 18px;
       padding: 14px 12px 13px;
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.52));

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smarttools-bd.pages.dev/sitemap.xml

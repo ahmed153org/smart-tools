@@ -2518,31 +2518,38 @@
       } catch (_) {}
     });
 
-    /* ============================================================
-       8. WEBRTC P2P ENGINE (Dual-Channel Routing + Decline Alert)
-       ============================================================ */
-   /* ============================================================
-       8. WEBRTC P2P ENGINE (STUN + Free TURN Relay + Candidate Queue)
+  /* ============================================================
+       8. HYBRID FREE P2P ENGINE (Zero-API STUN + Firebase Auto-Fallback)
        ============================================================ */
     const rtcConfig = {
       iceServers: [
         { urls: 'stun:stun.l.google.com:19302' },
         { urls: 'stun:stun1.l.google.com:19302' },
-        { urls: 'stun:stun2.l.google.com:19302' },
-        {
-          urls: [
-            'turn:openrelay.metered.ca:80',
-            'turn:openrelay.metered.ca:443',
-            'turn:openrelay.metered.ca:443?transport=tcp'
-          ],
-          username: 'openrelayproject',
-          credential: 'openrelayproject'
-        }
-      ],
-      iceCandidatePoolSize: 10
+        { urls: 'stun:stun.cloudflare.com:3478' }
+      ]
     };
 
     const CHUNK_SIZE = 65536;
+    const RELAY_CHUNK_SIZE = 49152; // 48KB safe chunk for Firebase fallback
+
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      const step = 8192;
+      for (let i = 0; i < bytes.length; i += step) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+      }
+      return btoa(binary);
+    }
+
+    function base64ToArrayBuffer(base64) {
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
 
     primaryActionBtn.addEventListener('click', async () => {
       if (currentMode === 'send') {
@@ -2585,6 +2592,8 @@
 
       const pendingRemoteCandidates = [];
       let remoteDescSet = false;
+      let transferStarted = false;
+      let fallbackTimer = null;
 
       const dataChannel = pc.createDataChannel('smartToolsTransfer', { ordered: true });
       dataChannel.binaryType = 'arraybuffer';
@@ -2594,15 +2603,6 @@
         if (event.candidate) {
           const candKey = String(Date.now()) + '_' + Math.floor(Math.random() * 100000);
           set(ref(db, `p2p_rooms/${code}/callerCandidates/${candKey}`), event.candidate.toJSON());
-        }
-      };
-
-      pc.oniceconnectionstatechange = () => {
-        if (pc.iceConnectionState === 'checking' || pc.iceConnectionState === 'connected') {
-          radarStatusHeadline.textContent = 'Establishing Secure P2P Tunnel...';
-        } else if (pc.iceConnectionState === 'failed') {
-          radarStatusHeadline.textContent = 'Connection Blocked — Retrying...';
-          pc.restartIce();
         }
       };
 
@@ -2623,10 +2623,20 @@
       generatedCodeDisplay.textContent = code;
       drawPipes();
 
-      /* Listen if Friend Declined the Request! */
+      function activateSenderUI() {
+        radarCodeStage.classList.remove('active');
+        transferProgressStage.classList.add('active');
+        resetStatusStyles();
+        bottomStatusBox.classList.add('is-connected');
+        receivedFileList.innerHTML = '';
+        setActiveBeamChannel(pipeChannel);
+        drawPipes();
+      }
+
       onValue(ref(db, `p2p_rooms/${code}/status`), (snapshot) => {
         const statusVal = snapshot.val();
         if (statusVal === 'declined') {
+          clearTimeout(fallbackTimer);
           const whoDeclined = targetFriendName || 'Your friend';
           cleanupSession();
           bottomStatusBox.classList.add('is-declined');
@@ -2635,8 +2645,17 @@
           idleSubText.textContent = `${whoDeclined} declined your file transfer request.`;
           primaryActionBtn.disabled = sendItems.length === 0;
           drawPipes();
-        } else if (statusVal === 'accepted') {
+        } else if (statusVal === 'accepted' && !transferStarted) {
           radarStatusHeadline.textContent = 'Accepted! Linking Devices...';
+          // If direct WebRTC is blocked by mobile data/firewall after 4.5s, switch to Firebase Free Relay
+          fallbackTimer = setTimeout(async () => {
+            if (!transferStarted && activeRoomCode === code) {
+              transferStarted = true;
+              try { pc.close(); } catch (_) {}
+              activateSenderUI();
+              await streamAllFilesViaFirebase(code);
+            }
+          }, 4500);
         }
       });
 
@@ -2663,20 +2682,17 @@
       });
 
       dataChannel.onopen = async () => {
+        if (transferStarted) return;
+        transferStarted = true;
+        clearTimeout(fallbackTimer);
+
         if (activeRoomRef) {
           remove(activeRoomRef).catch(() => {});
           activeRoomRef = null;
         }
         activeFriendInboxRef = null;
 
-        radarCodeStage.classList.remove('active');
-        transferProgressStage.classList.add('active');
-        resetStatusStyles();
-        bottomStatusBox.classList.add('is-connected');
-        receivedFileList.innerHTML = '';
-        setActiveBeamChannel(pipeChannel);
-        drawPipes();
-
+        activateSenderUI();
         await streamAllFilesToPeer(dataChannel);
       };
 
@@ -2741,6 +2757,76 @@
       primaryActionBtn.disabled = false;
     }
 
+    /* --- ZERO-API FIREBASE CLOUD TUNNEL FALLBACK (SENDER) --- */
+    async function streamAllFilesViaFirebase(code) {
+      const snapshotQueue = [...sendItems];
+      const totalBytesAll = snapshotQueue.reduce((sum, item) => sum + item.size, 0);
+      let totalSentAll = 0;
+      const startTime = performance.now();
+      let seq = 0;
+
+      const pktRef = ref(db, `p2p_rooms/${code}/relay/pkt`);
+      const ackRef = ref(db, `p2p_rooms/${code}/relay/ack`);
+
+      async function sendPacketAndWaitAck(payloadObj) {
+        seq++;
+        const currentSeq = seq;
+        await set(pktRef, { seq: currentSeq, ...payloadObj });
+        await new Promise((resolve) => {
+          const unsub = onValue(ackRef, (snap) => {
+            if (snap.val() === currentSeq) {
+              unsub();
+              resolve();
+            }
+          });
+        });
+      }
+
+      for (let i = 0; i < snapshotQueue.length; i++) {
+        const file = snapshotQueue[i].file;
+        await sendPacketAndWaitAck({
+          kind: 'meta',
+          name: file.name,
+          size: file.size,
+          mime: file.type || 'application/octet-stream',
+          index: i + 1,
+          totalFiles: snapshotQueue.length
+        });
+
+        let offset = 0;
+        while (offset < file.size) {
+          const slice = file.slice(offset, offset + RELAY_CHUNK_SIZE);
+          const buffer = await slice.arrayBuffer();
+          const b64 = arrayBufferToBase64(buffer);
+
+          await sendPacketAndWaitAck({ kind: 'chunk', b64 });
+
+          offset += buffer.byteLength;
+          totalSentAll += buffer.byteLength;
+
+          const elapsedSec = Math.max(0.1, (performance.now() - startTime) / 1000);
+          const speedMBs = (totalSentAll / (1024 * 1024)) / elapsedSec;
+          const pct = Math.min(100, Math.round((totalSentAll / Math.max(1, totalBytesAll)) * 100));
+
+          transferStatusLabel.textContent = `Sending (${i + 1}/${snapshotQueue.length}): ${file.name}`;
+          transferSpeedText.textContent = `${speedMBs.toFixed(1)} MB/s • ${pct}%`;
+          beamProgressFill.style.width = `${pct}%`;
+        }
+
+        await sendPacketAndWaitAck({ kind: 'end' });
+      }
+
+      await sendPacketAndWaitAck({ kind: 'done' });
+      transferStatusLabel.textContent = `✓ Sent ${snapshotQueue.length} ${snapshotQueue.length === 1 ? 'File' : 'Files'} Successfully!`;
+      setActiveBeamChannel('none');
+      primaryActionBtn.disabled = false;
+
+      setTimeout(() => {
+        remove(ref(db, `p2p_rooms/${code}`)).catch(() => {});
+        activeRoomRef = null;
+      }, 2000);
+    }
+
     /* --- RECEIVER FLOW --- */
     async function startReceiverSession(code, pipeChannel) {
       cleanupSession();
@@ -2766,28 +2852,16 @@
 
       const pendingCallerCandidates = [];
       let remoteOfferSet = false;
+      let receiverConnected = false;
 
-      pc.onicecandidate = (event) => {
-        if (event.candidate) {
-          const candKey = String(Date.now()) + '_' + Math.floor(Math.random() * 100000);
-          set(ref(db, `p2p_rooms/${code}/calleeCandidates/${candKey}`), event.candidate.toJSON());
-        }
-      };
+      let incomingMeta = null;
+      let receivedChunks = [];
+      let receivedBytes = 0;
+      let startTime = performance.now();
 
-      pc.oniceconnectionstatechange = () => {
-        if (pc.iceConnectionState === 'checking') {
-          idleSubText.textContent = 'Negotiating secure tunnel (STUN/TURN)...';
-        } else if (pc.iceConnectionState === 'failed') {
-          idleBadgeText.textContent = 'Network Blocked';
-          idleSubText.textContent = 'Could not pierce firewall. Please retry.';
-          primaryActionBtn.disabled = false;
-        }
-      };
-
-      pc.ondatachannel = (event) => {
-        const receiveChannel = event.channel;
-        receiveChannel.binaryType = 'arraybuffer';
-
+      function activateReceiverUI() {
+        if (receiverConnected) return;
+        receiverConnected = true;
         idleStatusStage.style.display = 'none';
         transferProgressStage.classList.add('active');
         resetStatusStyles();
@@ -2796,89 +2870,135 @@
         receivedFileList.innerHTML = '';
         setActiveBeamChannel(pipeChannel);
         drawPipes();
+      }
 
-        let incomingMeta = null;
-        let receivedChunks = [];
-        let receivedBytes = 0;
-        let startTime = performance.now();
+      function handleFileMeta(payload) {
+        incomingMeta = payload;
+        receivedChunks = [];
+        receivedBytes = 0;
+        startTime = performance.now();
+        beamProgressFill.style.width = '0%';
+        transferStatusLabel.textContent = `Receiving (${payload.index}/${payload.totalFiles}): ${payload.name}`;
+      }
+
+      function handleBinaryChunk(arrayBuf) {
+        if (!incomingMeta) return;
+        receivedChunks.push(arrayBuf);
+        receivedBytes += arrayBuf.byteLength;
+
+        const elapsedSec = Math.max(0.1, (performance.now() - startTime) / 1000);
+        const speedMBs = (receivedBytes / (1024 * 1024)) / elapsedSec;
+        const pct = Math.min(100, Math.round((receivedBytes / Math.max(1, incomingMeta.size)) * 100));
+
+        transferSpeedText.textContent = `${speedMBs.toFixed(1)} MB/s • ${pct}%`;
+        beamProgressFill.style.width = `${pct}%`;
+      }
+
+      function handleFileEnd() {
+        if (!incomingMeta) return;
+        const fileBlob = new Blob(receivedChunks, { type: incomingMeta.mime });
+        const downloadUrl = URL.createObjectURL(fileBlob);
+
+        const recItem = {
+          name: incomingMeta.name,
+          url: downloadUrl,
+          size: incomingMeta.size,
+          mime: incomingMeta.mime
+        };
+        const itemIndex = receivedItems.push(recItem) - 1;
+
+        const isImg = recItem.mime.startsWith('image/');
+        const ext = (recItem.name.split('.').pop() || 'FILE').toUpperCase().slice(0, 4);
+        const thumbHtml = isImg
+          ? `<img src="${recItem.url}" alt="${recItem.name}" class="file-thumb" />`
+          : `<div class="file-icon-badge">${ext}</div>`;
+
+        const row = document.createElement('div');
+        row.className = 'file-item-row is-previewable';
+        row.title = 'Click to view';
+        row.innerHTML = `
+          ${thumbHtml}
+          <div class="file-meta">
+            <div class="file-name">${recItem.name}</div>
+            <div class="file-stats">${formatBytes(recItem.size)} • Tap to View</div>
+          </div>
+          <div class="row-actions-group">
+            <a href="${recItem.url}" download="${recItem.name}" class="download-btn">Save</a>
+          </div>
+        `;
+
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('.download-btn')) return;
+          openGalleryPreview(receivedItems, itemIndex);
+        });
+
+        receivedFileList.appendChild(row);
+
+        const autoLink = document.createElement('a');
+        autoLink.href = downloadUrl;
+        autoLink.download = incomingMeta.name;
+        autoLink.click();
+
+        receivedChunks = [];
+        incomingMeta = null;
+        drawPipes();
+      }
+
+      function handleAllComplete() {
+        transferStatusLabel.textContent = '✓ All Files Received!';
+        setActiveBeamChannel('none');
+        primaryActionBtn.disabled = false;
+      }
+
+      pc.onicecandidate = (event) => {
+        if (event.candidate) {
+          const candKey = String(Date.now()) + '_' + Math.floor(Math.random() * 100000);
+          set(ref(db, `p2p_rooms/${code}/calleeCandidates/${candKey}`), event.candidate.toJSON());
+        }
+      };
+
+      pc.ondatachannel = (event) => {
+        const receiveChannel = event.channel;
+        receiveChannel.binaryType = 'arraybuffer';
+        activateReceiverUI();
 
         receiveChannel.onmessage = (msgEvent) => {
           if (typeof msgEvent.data === 'string') {
             const payload = JSON.parse(msgEvent.data);
-
-            if (payload.type === 'file-meta') {
-              incomingMeta = payload;
-              receivedChunks = [];
-              receivedBytes = 0;
-              startTime = performance.now();
-              beamProgressFill.style.width = '0%';
-              transferStatusLabel.textContent = `Receiving (${payload.index}/${payload.totalFiles}): ${payload.name}`;
-            } else if (payload.type === 'file-end' && incomingMeta) {
-              const fileBlob = new Blob(receivedChunks, { type: incomingMeta.mime });
-              const downloadUrl = URL.createObjectURL(fileBlob);
-
-              const recItem = {
-                name: incomingMeta.name,
-                url: downloadUrl,
-                size: incomingMeta.size,
-                mime: incomingMeta.mime
-              };
-              const itemIndex = receivedItems.push(recItem) - 1;
-
-              const isImg = recItem.mime.startsWith('image/');
-              const ext = (recItem.name.split('.').pop() || 'FILE').toUpperCase().slice(0, 4);
-              const thumbHtml = isImg
-                ? `<img src="${recItem.url}" alt="${recItem.name}" class="file-thumb" />`
-                : `<div class="file-icon-badge">${ext}</div>`;
-
-              const row = document.createElement('div');
-              row.className = 'file-item-row is-previewable';
-              row.title = 'Click to view';
-              row.innerHTML = `
-                ${thumbHtml}
-                <div class="file-meta">
-                  <div class="file-name">${recItem.name}</div>
-                  <div class="file-stats">${formatBytes(recItem.size)} • Tap to View</div>
-                </div>
-                <div class="row-actions-group">
-                  <a href="${recItem.url}" download="${recItem.name}" class="download-btn">Save</a>
-                </div>
-              `;
-
-              row.addEventListener('click', (e) => {
-                if (e.target.closest('.download-btn')) return;
-                openGalleryPreview(receivedItems, itemIndex);
-              });
-
-              receivedFileList.appendChild(row);
-
-              // Auto-trigger download
-              const autoLink = document.createElement('a');
-              autoLink.href = downloadUrl;
-              autoLink.download = incomingMeta.name;
-              autoLink.click();
-
-              receivedChunks = [];
-              incomingMeta = null;
-              drawPipes();
-            } else if (payload.type === 'all-complete') {
-              transferStatusLabel.textContent = '✓ All Files Received!';
-              setActiveBeamChannel('none');
-              primaryActionBtn.disabled = false;
-            }
-          } else if (incomingMeta) {
-            receivedChunks.push(msgEvent.data);
-            receivedBytes += msgEvent.data.byteLength;
-
-            const elapsedSec = Math.max(0.1, (performance.now() - startTime) / 1000);
-            const speedMBs = (receivedBytes / (1024 * 1024)) / elapsedSec;
-            const pct = Math.min(100, Math.round((receivedBytes / Math.max(1, incomingMeta.size)) * 100));
-
-            transferSpeedText.textContent = `${speedMBs.toFixed(1)} MB/s • ${pct}%`;
-            beamProgressFill.style.width = `${pct}%`;
+            if (payload.type === 'file-meta') handleFileMeta(payload);
+            else if (payload.type === 'file-end') handleFileEnd();
+            else if (payload.type === 'all-complete') handleAllComplete();
+          } else {
+            handleBinaryChunk(msgEvent.data);
           }
         };
       };
+
+      /* Listen for Zero-API Firebase Cloud Tunnel Packets if WebRTC falls back */
+      let lastSeq = 0;
+      const pktRef = ref(db, `p2p_rooms/${code}/relay/pkt`);
+      const ackRef = ref(db, `p2p_rooms/${code}/relay/ack`);
+
+      const unsubRelay = onValue(pktRef, async (pktSnap) => {
+        const pkt = pktSnap.val();
+        if (!pkt || pkt.seq <= lastSeq) return;
+        lastSeq = pkt.seq;
+
+        if (!receiverConnected) {
+          try { pc.close(); } catch (_) {}
+          activateReceiverUI();
+        }
+
+        if (pkt.kind === 'meta') handleFileMeta(pkt);
+        else if (pkt.kind === 'chunk') handleBinaryChunk(base64ToArrayBuffer(pkt.b64));
+        else if (pkt.kind === 'end') handleFileEnd();
+        else if (pkt.kind === 'done') {
+          handleAllComplete();
+          unsubRelay();
+        }
+
+        await set(ackRef, pkt.seq).catch(() => {});
+      });
 
       onChildAdded(ref(db, `p2p_rooms/${code}/callerCandidates`), async (snapshot) => {
         const cand = snapshot.val();

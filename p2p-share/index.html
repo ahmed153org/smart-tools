@@ -2530,7 +2530,7 @@
     };
 
     const CHUNK_SIZE = 65536;
-    const RELAY_CHUNK_SIZE = 49152; // 48KB safe chunk for Firebase fallback
+   const RELAY_CHUNK_SIZE = 262144; // 256KB fast chunk for Firebase fallback
 
     function arrayBufferToBase64(buffer) {
       const bytes = new Uint8Array(buffer);
@@ -2757,34 +2757,54 @@
       primaryActionBtn.disabled = false;
     }
 
-    /* --- ZERO-API FIREBASE CLOUD TUNNEL FALLBACK (SENDER) --- */
+  /* --- FAST PIPELINED FIREBASE CLOUD TUNNEL (SENDER) --- */
     async function streamAllFilesViaFirebase(code) {
       const snapshotQueue = [...sendItems];
       const totalBytesAll = snapshotQueue.reduce((sum, item) => sum + item.size, 0);
       let totalSentAll = 0;
       const startTime = performance.now();
       let seq = 0;
+      let highestAck = 0;
+      const WINDOW_SIZE = 3;
 
-      const pktRef = ref(db, `p2p_rooms/${code}/relay/pkt`);
       const ackRef = ref(db, `p2p_rooms/${code}/relay/ack`);
+      let ackListener = null;
 
-      async function sendPacketAndWaitAck(payloadObj) {
-        seq++;
-        const currentSeq = seq;
-        await set(pktRef, { seq: currentSeq, ...payloadObj });
-        await new Promise((resolve) => {
-          const unsub = onValue(ackRef, (snap) => {
-            if (snap.val() === currentSeq) {
-              unsub();
+      const waitForWindowSlot = (targetAck) => {
+        if (highestAck >= targetAck) return Promise.resolve();
+        return new Promise((resolve) => {
+          ackListener = () => {
+            if (highestAck >= targetAck) {
+              ackListener = null;
               resolve();
             }
-          });
+          };
+        });
+      };
+
+      const unsubAck = onValue(ackRef, (snap) => {
+        const val = snap.val() || 0;
+        if (val > highestAck) {
+          highestAck = val;
+          if (ackListener) ackListener();
+        }
+      });
+
+      async function pushPacket(payloadObj) {
+        seq++;
+        const currentSeq = seq;
+        if (currentSeq - highestAck > WINDOW_SIZE) {
+          await waitForWindowSlot(currentSeq - WINDOW_SIZE);
+        }
+        await set(ref(db, `p2p_rooms/${code}/relay/pkts/${currentSeq}`), {
+          seq: currentSeq,
+          ...payloadObj
         });
       }
 
       for (let i = 0; i < snapshotQueue.length; i++) {
         const file = snapshotQueue[i].file;
-        await sendPacketAndWaitAck({
+        await pushPacket({
           kind: 'meta',
           name: file.name,
           size: file.size,
@@ -2799,7 +2819,7 @@
           const buffer = await slice.arrayBuffer();
           const b64 = arrayBufferToBase64(buffer);
 
-          await sendPacketAndWaitAck({ kind: 'chunk', b64 });
+          await pushPacket({ kind: 'chunk', b64 });
 
           offset += buffer.byteLength;
           totalSentAll += buffer.byteLength;
@@ -2813,10 +2833,13 @@
           beamProgressFill.style.width = `${pct}%`;
         }
 
-        await sendPacketAndWaitAck({ kind: 'end' });
+        await pushPacket({ kind: 'end' });
       }
 
-      await sendPacketAndWaitAck({ kind: 'done' });
+      await pushPacket({ kind: 'done' });
+      await waitForWindowSlot(seq);
+      unsubAck();
+
       transferStatusLabel.textContent = `✓ Sent ${snapshotQueue.length} ${snapshotQueue.length === 1 ? 'File' : 'Files'} Successfully!`;
       setActiveBeamChannel('none');
       primaryActionBtn.disabled = false;
@@ -2824,9 +2847,8 @@
       setTimeout(() => {
         remove(ref(db, `p2p_rooms/${code}`)).catch(() => {});
         activeRoomRef = null;
-      }, 2000);
+      }, 1500);
     }
-
     /* --- RECEIVER FLOW --- */
     async function startReceiverSession(code, pipeChannel) {
       cleanupSession();
@@ -2975,29 +2997,38 @@
       };
 
       /* Listen for Zero-API Firebase Cloud Tunnel Packets if WebRTC falls back */
-      let lastSeq = 0;
-      const pktRef = ref(db, `p2p_rooms/${code}/relay/pkt`);
+    let expectedSeq = 1;
+      const packetBuffer = {};
+      const pktsRef = ref(db, `p2p_rooms/${code}/relay/pkts`);
       const ackRef = ref(db, `p2p_rooms/${code}/relay/ack`);
 
-      const unsubRelay = onValue(pktRef, async (pktSnap) => {
+      const unsubRelay = onChildAdded(pktsRef, async (pktSnap) => {
         const pkt = pktSnap.val();
-        if (!pkt || pkt.seq <= lastSeq) return;
-        lastSeq = pkt.seq;
+        if (!pkt || !pkt.seq) return;
 
         if (!receiverConnected) {
           try { pc.close(); } catch (_) {}
           activateReceiverUI();
         }
 
-        if (pkt.kind === 'meta') handleFileMeta(pkt);
-        else if (pkt.kind === 'chunk') handleBinaryChunk(base64ToArrayBuffer(pkt.b64));
-        else if (pkt.kind === 'end') handleFileEnd();
-        else if (pkt.kind === 'done') {
-          handleAllComplete();
-          unsubRelay();
-        }
+        packetBuffer[pkt.seq] = pkt;
 
-        await set(ackRef, pkt.seq).catch(() => {});
+        while (packetBuffer[expectedSeq]) {
+          const current = packetBuffer[expectedSeq];
+          delete packetBuffer[expectedSeq];
+
+          if (current.kind === 'meta') handleFileMeta(current);
+          else if (current.kind === 'chunk') handleBinaryChunk(base64ToArrayBuffer(current.b64));
+          else if (current.kind === 'end') handleFileEnd();
+          else if (current.kind === 'done') {
+            handleAllComplete();
+            unsubRelay();
+          }
+
+          set(ackRef, expectedSeq).catch(() => {});
+          remove(ref(db, `p2p_rooms/${code}/relay/pkts/${expectedSeq}`)).catch(() => {});
+          expectedSeq++;
+        }
       });
 
       onChildAdded(ref(db, `p2p_rooms/${code}/callerCandidates`), async (snapshot) => {

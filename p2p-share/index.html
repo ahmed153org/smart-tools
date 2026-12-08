@@ -2521,11 +2521,25 @@
     /* ============================================================
        8. WEBRTC P2P ENGINE (Dual-Channel Routing + Decline Alert)
        ============================================================ */
+   /* ============================================================
+       8. WEBRTC P2P ENGINE (STUN + Free TURN Relay + Candidate Queue)
+       ============================================================ */
     const rtcConfig = {
       iceServers: [
         { urls: 'stun:stun.l.google.com:19302' },
-        { urls: 'stun:stun1.l.google.com:19302' }
-      ]
+        { urls: 'stun:stun1.l.google.com:19302' },
+        { urls: 'stun:stun2.l.google.com:19302' },
+        {
+          urls: [
+            'turn:openrelay.metered.ca:80',
+            'turn:openrelay.metered.ca:443',
+            'turn:openrelay.metered.ca:443?transport=tcp'
+          ],
+          username: 'openrelayproject',
+          credential: 'openrelayproject'
+        }
+      ],
+      iceCandidatePoolSize: 10
     };
 
     const CHUNK_SIZE = 65536;
@@ -2569,14 +2583,26 @@
       const pc = new RTCPeerConnection(rtcConfig);
       activePeer = pc;
 
+      const pendingRemoteCandidates = [];
+      let remoteDescSet = false;
+
       const dataChannel = pc.createDataChannel('smartToolsTransfer', { ordered: true });
       dataChannel.binaryType = 'arraybuffer';
       dataChannel.bufferedAmountLowThreshold = 262144;
 
       pc.onicecandidate = (event) => {
         if (event.candidate) {
-          const candKey = String(Date.now()) + '_' + Math.floor(Math.random() * 10000);
+          const candKey = String(Date.now()) + '_' + Math.floor(Math.random() * 100000);
           set(ref(db, `p2p_rooms/${code}/callerCandidates/${candKey}`), event.candidate.toJSON());
+        }
+      };
+
+      pc.oniceconnectionstatechange = () => {
+        if (pc.iceConnectionState === 'checking' || pc.iceConnectionState === 'connected') {
+          radarStatusHeadline.textContent = 'Establishing Secure P2P Tunnel...';
+        } else if (pc.iceConnectionState === 'failed') {
+          radarStatusHeadline.textContent = 'Connection Blocked — Retrying...';
+          pc.restartIce();
         }
       };
 
@@ -2609,6 +2635,8 @@
           idleSubText.textContent = `${whoDeclined} declined your file transfer request.`;
           primaryActionBtn.disabled = sendItems.length === 0;
           drawPipes();
+        } else if (statusVal === 'accepted') {
+          radarStatusHeadline.textContent = 'Accepted! Linking Devices...';
         }
       });
 
@@ -2616,12 +2644,22 @@
         const answer = snapshot.val();
         if (answer && !pc.currentRemoteDescription) {
           await pc.setRemoteDescription(new RTCSessionDescription(answer));
+          remoteDescSet = true;
+          while (pendingRemoteCandidates.length > 0) {
+            const c = pendingRemoteCandidates.shift();
+            await pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {});
+          }
         }
       });
 
-      onChildAdded(ref(db, `p2p_rooms/${code}/calleeCandidates`), (snapshot) => {
+      onChildAdded(ref(db, `p2p_rooms/${code}/calleeCandidates`), async (snapshot) => {
         const cand = snapshot.val();
-        if (cand) pc.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {});
+        if (!cand) return;
+        if (remoteDescSet) {
+          await pc.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {});
+        } else {
+          pendingRemoteCandidates.push(cand);
+        }
       });
 
       dataChannel.onopen = async () => {
@@ -2726,10 +2764,23 @@
       const pc = new RTCPeerConnection(rtcConfig);
       activePeer = pc;
 
+      const pendingCallerCandidates = [];
+      let remoteOfferSet = false;
+
       pc.onicecandidate = (event) => {
         if (event.candidate) {
-          const candKey = String(Date.now()) + '_' + Math.floor(Math.random() * 10000);
+          const candKey = String(Date.now()) + '_' + Math.floor(Math.random() * 100000);
           set(ref(db, `p2p_rooms/${code}/calleeCandidates/${candKey}`), event.candidate.toJSON());
+        }
+      };
+
+      pc.oniceconnectionstatechange = () => {
+        if (pc.iceConnectionState === 'checking') {
+          idleSubText.textContent = 'Negotiating secure tunnel (STUN/TURN)...';
+        } else if (pc.iceConnectionState === 'failed') {
+          idleBadgeText.textContent = 'Network Blocked';
+          idleSubText.textContent = 'Could not pierce firewall. Please retry.';
+          primaryActionBtn.disabled = false;
         }
       };
 
@@ -2829,8 +2880,24 @@
         };
       };
 
+      onChildAdded(ref(db, `p2p_rooms/${code}/callerCandidates`), async (snapshot) => {
+        const cand = snapshot.val();
+        if (!cand) return;
+        if (remoteOfferSet) {
+          await pc.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {});
+        } else {
+          pendingCallerCandidates.push(cand);
+        }
+      });
+
       const offer = snap.val().offer;
       await pc.setRemoteDescription(new RTCSessionDescription(offer));
+      remoteOfferSet = true;
+
+      while (pendingCallerCandidates.length > 0) {
+        const c = pendingCallerCandidates.shift();
+        await pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {});
+      }
 
       const answer = await pc.createAnswer();
       await pc.setLocalDescription(answer);
@@ -2838,11 +2905,6 @@
       await update(roomRef, {
         answer: { type: answer.type, sdp: answer.sdp },
         status: 'accepted'
-      });
-
-      onChildAdded(ref(db, `p2p_rooms/${code}/callerCandidates`), (snapshot) => {
-        const cand = snapshot.val();
-        if (cand) pc.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {});
       });
     }
   </script>
